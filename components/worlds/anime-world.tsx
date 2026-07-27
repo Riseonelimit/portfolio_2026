@@ -18,6 +18,7 @@ const animeDetails = [
     japanese: "ワンピース",
     impact: "自由",
     keyword: "Freedom",
+    scene: "The horizon opens",
     note: "The one I return to when I want the world to feel bigger.",
   },
   {
@@ -25,6 +26,7 @@ const animeDetails = [
     japanese: "進撃の巨人",
     impact: "進撃",
     keyword: "Choice",
+    scene: "Beyond the wall",
     note: "It makes every decision feel heavy and every consequence matter.",
   },
   {
@@ -32,6 +34,7 @@ const animeDetails = [
     japanese: "ブリーチ",
     impact: "斬月",
     keyword: "Resolve",
+    scene: "A blade, drawn",
     note: "Style, restraint, and the confidence to stand your ground.",
   },
   {
@@ -39,6 +42,7 @@ const animeDetails = [
     japanese: "ナルト",
     impact: "忍道",
     keyword: "Growth",
+    scene: "Home at dusk",
     note: "A reminder that persistence can become its own kind of strength.",
   },
 ] as const;
@@ -130,7 +134,7 @@ function AnimeTitle() {
   );
 }
 
-function AnimeChapter({
+function AnimeScene({
   series,
   index,
 }: {
@@ -139,7 +143,7 @@ function AnimeChapter({
 }) {
   return (
     <article
-      className={`anime-archive__stage anime-archive__stage--${series.id} anime-chapter`}
+      className={`anime-archive__stage anime-archive__stage--${series.id} anime-scene anime-scene--${series.id}`}
     >
       <div className="anime-stage__art" aria-hidden="true">
         <i />
@@ -149,99 +153,98 @@ function AnimeChapter({
       <span className="anime-stage__impact" aria-hidden="true">
         {series.impact}
       </span>
-      <div className="anime-stage__meta">
-        <span>CHAPTER {String(index + 1).padStart(2, "0")} / 04</span>
+      <div className="anime-scene__meta">
+        <span>SCENE {String(index + 1).padStart(2, "0")} / 04</span>
         <span>{series.genre}</span>
       </div>
-      <div className="anime-chapter__progress" aria-hidden="true">
-        {animeWorlds.map((world, progressIndex) => (
-          <i
-            className={progressIndex <= index ? "is-filled" : undefined}
-            key={world.id}
-          />
-        ))}
-      </div>
-      <div className="anime-stage__copy">
-        <span lang="ja">{series.japanese}</span>
-        <h3>{series.title}</h3>
-        <p>{series.reason}</p>
-      </div>
-      <div className="anime-stage__footer">
-        <strong>{series.keyword}</strong>
-        <span>{series.note}</span>
+      <div className="anime-scene__caption">
+        <span>{series.keyword}</span>
+        <h3>{series.scene}</h3>
+        <p>{series.note}</p>
       </div>
     </article>
   );
 }
 
 export function AnimeWorld() {
-  const sequenceRef = useRef<HTMLDivElement>(null);
+  const experienceRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
   useLayoutEffect(() => {
-    const sequence = sequenceRef.current;
+    const experience = experienceRef.current;
 
-    if (reduceMotion || !sequence) {
+    if (reduceMotion || !experience) {
       return;
     }
 
     gsap.registerPlugin(ScrollTrigger);
-    const media = gsap.matchMedia();
 
     const context = gsap.context(() => {
-      media.add("(min-width: 801px)", () => {
-        const chapters = gsap.utils.toArray<HTMLElement>(".anime-chapter");
+      const scenes = gsap.utils.toArray<HTMLElement>(".anime-scene");
+      const credits = gsap.utils.toArray<HTMLElement>(".anime-roll__item");
 
-        if (chapters.length < 2) {
-          return;
-        }
+      scenes.forEach((scene) => {
+        const art = scene.querySelector(".anime-stage__art");
 
-        gsap.set(chapters, {
-          zIndex: (index) => index + 1,
-        });
-        gsap.set(chapters.slice(1), {
-          clipPath: "inset(100% 0% 0% 0%)",
-          yPercent: 7,
-        });
-
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: sequence,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.75,
-            invalidateOnRefresh: true,
+        gsap.fromTo(
+          scene,
+          { opacity: 0.42, y: 52 },
+          {
+            opacity: 1,
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: scene,
+              start: "top 92%",
+              end: "top 54%",
+              scrub: 0.55,
+            },
           },
-        });
+        );
 
-        chapters.slice(1).forEach((chapter, index) => {
-          timeline
-            .to(
-              chapters[index],
-              {
-                opacity: 0.32,
-                scale: 0.94,
-                ease: "none",
+        if (art) {
+          gsap.fromTo(
+            art,
+            { scale: 1.08, yPercent: -2 },
+            {
+              scale: 1,
+              yPercent: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: scene,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.8,
               },
-              index,
-            )
-            .to(
-              chapter,
-              {
-                clipPath: "inset(0% 0% 0% 0%)",
-                yPercent: 0,
-                ease: "none",
-              },
-              index,
-            );
-        });
+            },
+          );
+        }
       });
-    }, sequence);
 
-    return () => {
-      media.revert();
-      context.revert();
-    };
+      if (credits.length) {
+        gsap.fromTo(
+          credits,
+          {
+            opacity: 0.18,
+            x: (index) => (index % 2 === 0 ? -16 : 16),
+          },
+          {
+            opacity: 1,
+            x: 0,
+            stagger: 0.1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".anime-roll__list",
+              start: "top 88%",
+              end: "bottom 62%",
+              scrub: 0.65,
+            },
+          },
+        );
+      }
+    }, experience);
+
+    return () => context.revert();
   }, [reduceMotion]);
 
   return (
@@ -264,32 +267,58 @@ export function AnimeWorld() {
         <AnimeQuoteBand />
       </div>
 
-      <div className="anime-archive section-shell">
-        <Reveal className="anime-archive__header">
-          <span>THE MANGA SEQUENCE</span>
-          <h3>
-            Four chapters.
-            <br />
-            One endless opening.
-          </h3>
-          <p>
-            Scroll to turn the page. Each world leaves me with something
-            different: freedom, choice, resolve, or growth.
-          </p>
-        </Reveal>
+      <div ref={experienceRef}>
+        <div className="anime-montage section-shell">
+          <Reveal className="anime-archive__header">
+            <span>AN OPENING MONTAGE</span>
+            <h3>
+              Four scenes.
+              <br />
+              Four feelings.
+            </h3>
+            <p>
+              Before the names, there are the moments I remember: a horizon,
+              a wall, a drawn blade, and a village glowing at dusk.
+            </p>
+          </Reveal>
 
-        <div ref={sequenceRef} className="anime-sequence">
-          <div className="anime-sequence__sticky">
-            <div className="anime-sequence__stack">
-              {animeWorlds.map((series, index) => (
-                <AnimeChapter
-                  series={series}
-                  index={index}
-                  key={series.id}
-                />
-              ))}
-            </div>
+          <div className="anime-montage__grid">
+            {animeWorlds.map((series, index) => (
+              <AnimeScene
+                series={series}
+                index={index}
+                key={series.id}
+              />
+            ))}
           </div>
+        </div>
+
+        <div className="anime-roll section-shell">
+          <Reveal className="anime-roll__intro">
+            <span>ROLL CREDITS / 03</span>
+            <h3>The worlds behind the frames.</h3>
+            <p>
+              These are the stories I keep returning to—for freedom, difficult
+              choices, quiet resolve, and the patience to grow.
+            </p>
+          </Reveal>
+
+          <ol className="anime-roll__list">
+            {animeWorlds.map((series, index) => (
+              <li className="anime-roll__item" key={series.id}>
+                <span className="anime-roll__number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="anime-roll__title">
+                  <span lang="ja">{series.japanese}</span>
+                  <h4>{series.title}</h4>
+                </div>
+                <span className="anime-roll__genre">{series.genre}</span>
+                <p>{series.reason}</p>
+                <strong>{series.keyword}</strong>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
 

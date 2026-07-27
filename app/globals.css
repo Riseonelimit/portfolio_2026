@@ -6456,10 +6456,10 @@ button {
   bottom: clamp(1.2rem, 3vw, 2.4rem);
   left: clamp(1.2rem, 3vw, 2.4rem);
   display: grid;
-  grid-template-columns: auto minmax(12rem, 24rem);
+  grid-template-columns: auto minmax(12rem, 27rem);
   align-items: end;
-  justify-content: start;
-  gap: clamp(2rem, 6vw, 6rem);
+  justify-content: space-between;
+  gap: 2rem;
   border-top: 1px solid currentColor;
   padding-top: 1rem;
 }
@@ -6929,5 +6929,409 @@ button {
     clip-path: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* ───────────────────────────── ANIME / OPENING MONTAGE */
+
+.anime-montage,
+.anime-roll {
+  position: relative;
+  z-index: 2;
+}
+
+.anime-montage__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.4vw, 1.15rem);
+}
+
+.anime-scene {
+  min-height: 32rem;
+  border: 1px solid rgba(243, 238, 227, 0.3);
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+.anime-scene::before,
+.anime-scene::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.anime-scene::before {
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 8, 13, 0.06) 20%, rgba(7, 8, 13, 0.82) 100%),
+    linear-gradient(90deg, rgba(7, 8, 13, 0.18), transparent 62%);
+}
+
+.anime-scene::after {
+  z-index: 4;
+  inset: 0.7rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.anime-scene--one-piece {
+  grid-column: 1 / 8;
+  min-height: clamp(37rem, 53vw, 50rem);
+}
+
+.anime-scene--attack-on-titan {
+  grid-column: 8 / 13;
+  min-height: clamp(37rem, 53vw, 50rem);
+}
+
+.anime-scene--bleach {
+  grid-column: 1 / 5;
+}
+
+.anime-scene--naruto {
+  grid-column: 5 / 13;
+}
+
+.anime-scene .anime-stage__art {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.anime-scene .anime-stage__impact {
+  top: 5%;
+  right: 3%;
+  font-size: clamp(7rem, 14vw, 14rem);
+  opacity: 0.13;
+}
+
+.anime-scene__meta {
+  position: absolute;
+  z-index: 3;
+  top: clamp(1.3rem, 2.5vw, 2rem);
+  right: clamp(1.3rem, 2.5vw, 2rem);
+  left: clamp(1.3rem, 2.5vw, 2rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.anime-scene__caption {
+  position: absolute;
+  z-index: 3;
+  right: clamp(1.4rem, 3vw, 2.6rem);
+  bottom: clamp(1.4rem, 3vw, 2.6rem);
+  left: clamp(1.4rem, 3vw, 2.6rem);
+  max-width: 42rem;
+}
+
+.anime-scene__caption > span {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: #ffb071;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.anime-scene__caption h3 {
+  max-width: 9ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6.5vw, 6.8rem);
+  font-weight: 850;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.anime-scene__caption p {
+  max-width: 29rem;
+  margin: 1.25rem 0 0;
+  color: rgba(248, 240, 223, 0.72);
+  font-size: clamp(0.78rem, 1.05vw, 0.92rem);
+  line-height: 1.55;
+}
+
+.anime-scene--bleach::before {
+  background:
+    linear-gradient(180deg, rgba(233, 225, 210, 0.02) 20%, rgba(233, 225, 210, 0.94) 100%),
+    linear-gradient(90deg, rgba(233, 225, 210, 0.2), transparent 64%);
+}
+
+.anime-scene--bleach .anime-scene__caption > span {
+  color: #bb3f13;
+}
+
+.anime-scene--bleach .anime-scene__caption p {
+  color: rgba(13, 17, 20, 0.68);
+}
+
+.anime-roll {
+  padding-top: clamp(10rem, 16vw, 17rem);
+}
+
+.anime-roll__intro {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.42fr) minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  border-top: 1px solid rgba(243, 238, 227, 0.22);
+  padding-top: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.anime-roll__intro > span {
+  align-self: start;
+  color: #ff7950;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+}
+
+.anime-roll__intro h3 {
+  max-width: 11ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.3rem, 6.2vw, 6.6rem);
+  font-weight: 840;
+  letter-spacing: -0.075em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+
+.anime-roll__intro p {
+  max-width: 28rem;
+  margin: 0;
+  color: rgba(243, 238, 227, 0.66);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.anime-roll__list {
+  margin: clamp(5rem, 8vw, 8rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.anime-roll__item {
+  display: grid;
+  grid-template-columns:
+    3.2rem minmax(13rem, 0.78fr) minmax(7.5rem, 0.34fr)
+    minmax(17rem, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 2.6vw, 3rem);
+  min-height: clamp(10rem, 15vw, 13rem);
+  border-top: 1px solid rgba(243, 238, 227, 0.2);
+  will-change: transform, opacity;
+}
+
+.anime-roll__item:last-child {
+  border-bottom: 1px solid rgba(243, 238, 227, 0.2);
+}
+
+.anime-roll__number,
+.anime-roll__genre,
+.anime-roll__title > span {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.anime-roll__number {
+  align-self: start;
+  padding-top: 2rem;
+  color: #ff7950;
+}
+
+.anime-roll__title > span {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: rgba(243, 238, 227, 0.46);
+}
+
+.anime-roll__title h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.8vw, 5rem);
+  font-weight: 850;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.anime-roll__genre {
+  color: rgba(243, 238, 227, 0.5);
+}
+
+.anime-roll__item p {
+  max-width: 32rem;
+  margin: 0;
+  color: rgba(243, 238, 227, 0.65);
+  font-size: clamp(0.78rem, 1.05vw, 0.92rem);
+  line-height: 1.6;
+}
+
+.anime-roll__item strong {
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.7rem);
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  -webkit-text-stroke: 1px rgba(255, 121, 80, 0.72);
+}
+
+@media (min-width: 1100px) {
+  .world--anime .anime-montage,
+  .world--anime .anime-roll {
+    padding-right: max(var(--page-gutter), 13rem);
+  }
+}
+
+@media (max-width: 1100px) {
+  .anime-roll__intro {
+    grid-template-columns: minmax(8rem, 0.4fr) minmax(0, 1.4fr);
+  }
+
+  .anime-roll__intro p {
+    grid-column: 2;
+  }
+
+  .anime-roll__item {
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(8rem, auto);
+    gap: 1.25rem 2rem;
+    padding: 2.2rem 0;
+  }
+
+  .anime-roll__number {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .anime-roll__title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .anime-roll__genre {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .anime-roll__item p {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .anime-roll__item strong {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 800px) {
+  .anime-montage__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .anime-scene--one-piece,
+  .anime-scene--attack-on-titan,
+  .anime-scene--bleach,
+  .anime-scene--naruto {
+    grid-column: auto;
+    min-height: clamp(31rem, 128vw, 42rem);
+  }
+
+  .anime-roll {
+    padding-top: 9rem;
+  }
+
+  .anime-roll__intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .anime-roll__intro p {
+    grid-column: auto;
+  }
+
+  .anime-roll__list {
+    margin-top: 4.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .anime-scene {
+    min-height: 31rem;
+  }
+
+  .anime-scene .anime-stage__impact {
+    font-size: clamp(6.5rem, 38vw, 10rem);
+  }
+
+  .anime-scene__caption h3 {
+    font-size: clamp(3.2rem, 16vw, 5rem);
+  }
+
+  .anime-scene__caption p {
+    max-width: 23rem;
+    font-size: 0.76rem;
+  }
+
+  .anime-roll__intro h3 {
+    font-size: clamp(3rem, 14vw, 4.8rem);
+  }
+
+  .anime-roll__item {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.65rem 1rem;
+    padding: 2.3rem 0;
+  }
+
+  .anime-roll__number {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    padding-top: 0.3rem;
+  }
+
+  .anime-roll__title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .anime-roll__genre {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .anime-roll__item p {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 0.4rem;
+  }
+
+  .anime-roll__item strong {
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: start;
+    margin-top: 0.55rem;
+    font-size: 1.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anime-scene,
+  .anime-scene .anime-stage__art,
+  .anime-roll__item {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }
