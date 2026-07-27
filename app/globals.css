@@ -2029,8 +2029,14 @@ button {
 }
 
 .journey-transition--dawn {
-  background: linear-gradient(#05070a 0%, #182b35 38%, #9fbfc9 100%);
-  color: #eef6f3;
+  background:
+    linear-gradient(90deg, rgba(11, 23, 24, 0.98) 0%, rgba(11, 23, 24, 0.91) 28%, rgba(11, 23, 24, 0.3) 57%, transparent 75%),
+    linear-gradient(#05070a 0%, rgba(5, 7, 10, 0.86) 38%, transparent 100%),
+    radial-gradient(circle at 84% 136%, rgba(237, 176, 108, 0.33), transparent 22rem),
+    radial-gradient(circle at 60% 241%, rgba(83, 132, 125, 0.38), transparent 34rem),
+    radial-gradient(circle at 12% 121%, rgba(117, 74, 86, 0.22), transparent 28rem),
+    linear-gradient(145deg, #111f20 0%, #172b2b 47%, #263d39 100%);
+  color: #f4e9d3;
 }
 
 .journey-transition--frames {
