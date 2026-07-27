@@ -1,0 +1,21 @@
+import type { NextConfig } from "next";
+
+const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
+const basePath = isGitHubPages
+  ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "/portfolio_2026")
+  : "";
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  reactStrictMode: true,
+  compress: true,
+  output: isGitHubPages ? "export" : undefined,
+  basePath,
+  assetPrefix: basePath || undefined,
+  trailingSlash: isGitHubPages,
+  images: {
+    unoptimized: isGitHubPages,
+  },
+};
+
+export default nextConfig;

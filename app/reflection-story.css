@@ -1,0 +1,242 @@
+:root {
+  --doodle-paper: #070b0d;
+  --doodle-ink: #f0f4ee;
+  --doodle-muted: rgba(240, 244, 238, 0.58);
+  --doodle-blue: #49b6e5;
+  --doodle-mint: #79f7c5;
+  --doodle-grid: rgba(73, 182, 229, 0.055);
+}
+
+.reflection-story {
+  position: relative;
+  min-height: 360svh;
+  overflow: clip;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--doodle-paper);
+  color: var(--doodle-ink);
+}
+
+.reflection-story__stage {
+  position: sticky;
+  top: 0;
+  min-height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.reflection-story__paper {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(var(--doodle-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--doodle-grid) 1px, transparent 1px),
+    radial-gradient(circle at 25% 70%, rgba(121, 247, 197, 0.08), transparent 27rem),
+    radial-gradient(circle at 78% 22%, rgba(73, 182, 229, 0.08), transparent 25rem),
+    var(--doodle-paper);
+  background-size: 2.2rem 2.2rem, 2.2rem 2.2rem, auto, auto, auto;
+  mask-image: linear-gradient(to bottom, black, rgba(0, 0, 0, 0.72));
+}
+
+.reflection-story__paper::after {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitchTiles'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  content: "";
+  pointer-events: none;
+}
+
+.reflection-story__doodle {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.doodle-line {
+  fill: none;
+  stroke: var(--doodle-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.doodle-line--soft {
+  stroke: rgba(240, 244, 238, 0.42);
+  stroke-width: 2;
+}
+
+.doodle-line--accent {
+  stroke: var(--doodle-mint);
+}
+
+.doodle-line--hair {
+  fill: rgba(240, 244, 238, 0.08);
+  stroke-width: 4;
+}
+
+.doodle-line--cloud {
+  fill: rgba(73, 182, 229, 0.035);
+  stroke: var(--doodle-blue);
+  stroke-dasharray: 10 8;
+}
+
+.doodle-thought-dot {
+  fill: rgba(73, 182, 229, 0.08);
+  stroke: var(--doodle-blue);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.doodle-hands {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.doodle-dream {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.doodle-line--route {
+  stroke-dasharray: 5 7;
+}
+
+.reflection-story__copy {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(2rem, 6vh, 4.5rem);
+  left: var(--page-gutter);
+  width: min(38rem, calc(100% - (var(--page-gutter) * 2)));
+  text-shadow: 0 0.25rem 1.6rem rgba(0, 0, 0, 0.78);
+  will-change: transform, opacity;
+}
+
+.reflection-story__copy--pause {
+  right: var(--page-gutter);
+  left: auto;
+  text-align: right;
+}
+
+.reflection-story__copy--pause p {
+  margin-left: auto;
+}
+
+.reflection-story__copy h2 {
+  margin: 0;
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: clamp(2.7rem, 5.7vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.reflection-story__copy p {
+  max-width: 31rem;
+  margin: 1rem 0 0;
+  color: rgba(240, 244, 238, 0.7);
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  line-height: 1.55;
+}
+
+.reflection-story__thoughts {
+  position: absolute;
+  z-index: 4;
+  top: clamp(5.5rem, 12vh, 8rem);
+  right: var(--page-gutter);
+  display: grid;
+  max-width: 28rem;
+  gap: 0.9rem;
+  justify-items: end;
+  color: rgba(240, 244, 238, 0.78);
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: clamp(1rem, 1.65vw, 1.4rem);
+  line-height: 1.35;
+  text-align: right;
+  text-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.82);
+  will-change: transform, opacity;
+}
+
+.reflection-story__thoughts span:nth-child(2) {
+  translate: -2.4rem 0;
+}
+
+.reflection-story__thoughts span:nth-child(3) {
+  translate: -0.8rem 0;
+}
+
+.reflection-story.is-reduced {
+  min-height: 100dvh;
+}
+
+.reflection-story.is-reduced .reflection-story__stage {
+  position: relative;
+}
+
+@media (max-width: 760px) {
+  .reflection-story {
+    min-height: 330svh;
+  }
+
+  .reflection-story__doodle {
+    width: 178%;
+    max-width: none;
+    translate: -37% 0;
+  }
+
+  .reflection-story__copy,
+  .reflection-story__copy--pause {
+    right: auto;
+    bottom: max(1.7rem, env(safe-area-inset-bottom));
+    left: var(--page-gutter);
+    width: calc(100% - (var(--page-gutter) * 2));
+    text-align: left;
+  }
+
+  .reflection-story__copy--pause p {
+    margin-left: 0;
+  }
+
+  .reflection-story__copy h2 {
+    font-size: clamp(2.55rem, 12vw, 4.3rem);
+    line-height: 0.98;
+  }
+
+  .reflection-story__copy p {
+    max-width: 25rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .reflection-story__thoughts {
+    top: 6.3rem;
+    right: var(--page-gutter);
+    left: var(--page-gutter);
+    max-width: none;
+    gap: 0.55rem;
+    justify-items: start;
+    font-size: clamp(0.9rem, 4vw, 1.08rem);
+    text-align: left;
+  }
+
+  .reflection-story__thoughts span:nth-child(2),
+  .reflection-story__thoughts span:nth-child(3) {
+    translate: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-hands {
+    animation: none;
+  }
+
+  .reflection-story__copy,
+  .reflection-story__thoughts {
+    will-change: auto;
+  }
+}
