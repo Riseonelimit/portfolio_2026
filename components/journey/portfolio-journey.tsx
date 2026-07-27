@@ -64,7 +64,7 @@ export function PortfolioJourney() {
           >
             <div className="intro-curtain__meta">
               <span>PORTFOLIO</span>
-              <span>PUNE / 2026</span>
+              <span>INDIA / 2026</span>
             </div>
             <div className="intro-curtain__name">
               <span className="intro-curtain__line">

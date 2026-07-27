@@ -22,6 +22,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { SplitText } from "@/components/motion/split-text";
 import { WorldHeading } from "@/components/journey/world-heading";
 import { ProductFlow } from "@/components/worlds/product-flow";
+import { WorldDoodles } from "@/components/worlds/world-doodles";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
@@ -49,6 +50,7 @@ export function TechWorld() {
     <section id="tech" className="world world--tech" data-world="tech">
       <div className="tech-grid" aria-hidden="true" />
       <div className="tech-noise" aria-hidden="true" />
+      <WorldDoodles variant="tech" />
 
       <div className="tech-hero">
         {showField ? <TechField /> : null}

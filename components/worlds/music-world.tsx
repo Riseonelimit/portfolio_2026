@@ -1,8 +1,8 @@
-import { Music2 } from "lucide-react";
-import { musicConnections } from "@/data/content";
+import { Headphones, Music2 } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { WorldHeading } from "@/components/journey/world-heading";
-import { SpotifyNowPlaying } from "@/components/worlds/spotify-now-playing";
+import { FavoriteTracks } from "@/components/worlds/favorite-tracks";
+import { WorldDoodles } from "@/components/worlds/world-doodles";
 
 export function MusicWorld() {
   return (
@@ -13,6 +13,7 @@ export function MusicWorld() {
     >
       <div className="music-aurora" aria-hidden="true" />
       <div className="music-grid" aria-hidden="true" />
+      <WorldDoodles variant="music" />
 
       <div className="music-intro section-shell">
         <WorldHeading
@@ -22,42 +23,35 @@ export function MusicWorld() {
             <>
               Soundtrack
               <br />
-              for focus.
+              for{" "}
+              <span className="music-focus-word">
+                focus.
+                <span className="music-focus-word__bars" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </span>
             </>
           }
-          summary="Part of long builds, open roads, and the quieter hours between both."
+          summary="Five songs for focus, feeling, long roads, and the quieter hours between everything."
         />
-        <Reveal className="music-signal" delay={0.1}>
-          <SpotifyNowPlaying
-            profileUrl={process.env.NEXT_PUBLIC_SPOTIFY_PROFILE_URL}
-          />
+        <Reveal className="music-vibe-note" delay={0.1}>
+          <Headphones size={28} />
+          <span>PRESS PLAY</span>
+          <strong>FEEL<br />EVERYTHING</strong>
+          <p>Pick a track below. Let the page breathe with it.</p>
         </Reveal>
       </div>
 
       <div className="listening-notes section-shell">
         <div className="listening-notes__heading">
           <Music2 size={21} />
-          <span>MUSIC + WORK</span>
+          <span>FIVE ON REPEAT</span>
         </div>
-        <Reveal className="detail-table-wrap">
-          <table className="detail-table detail-table--music">
-            <thead>
-              <tr>
-                <th scope="col">Context</th>
-                <th scope="col">Detail</th>
-                <th scope="col">Connection</th>
-              </tr>
-            </thead>
-            <tbody>
-              {musicConnections.map((item) => (
-                <tr key={`${item.context}-${item.detail}`}>
-                  <td data-label="Context">{item.context}</td>
-                  <td data-label="Detail">{item.detail}</td>
-                  <td data-label="Connection">{item.meaning}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <Reveal>
+          <FavoriteTracks />
         </Reveal>
       </div>
     </section>

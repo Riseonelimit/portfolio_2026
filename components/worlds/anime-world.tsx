@@ -2,9 +2,11 @@
 
 import type { CSSProperties } from "react";
 import { ArrowUpRight, BookOpen, Quote } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { animeSeries } from "@/data/content";
 import { Reveal } from "@/components/motion/reveal";
 import { WorldHeading } from "@/components/journey/world-heading";
+import { WorldDoodles } from "@/components/worlds/world-doodles";
 
 type PetalStyle = CSSProperties & {
   "--petal-left": string;
@@ -23,6 +25,12 @@ const petals = Array.from({ length: 18 }, (_, index) => ({
 function AnimePosterWall() {
   return (
     <div className="anime-posters">
+      <div className="anime-impact-words" aria-hidden="true">
+        <span>ドン!!</span>
+        <span>ズバッ</span>
+        <span>K.O.</span>
+        <span>必殺</span>
+      </div>
       <article className="anime-poster anime-poster--one-piece">
         <span>01 / ADVENTURE</span>
         <strong>
@@ -53,10 +61,47 @@ function AnimePosterWall() {
   );
 }
 
+function AnimeTransformTitle() {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <span className="anime-transform-title">
+      {!reduceMotion ? (
+        <motion.span
+          className="anime-transform-title__jp"
+          aria-hidden="true"
+          initial={{ opacity: 0, filter: "blur(12px)", y: 18 }}
+          whileInView={{
+            opacity: [0, 1, 1, 0],
+            filter: ["blur(12px)", "blur(0px)", "blur(0px)", "blur(10px)"],
+            y: [18, 0, 0, -14],
+          }}
+          viewport={{ once: true, amount: 0.7 }}
+          transition={{ duration: 1.55, times: [0, 0.2, 0.62, 1] }}
+        >
+          迷い込む価値のある物語。
+        </motion.span>
+      ) : null}
+      <motion.span
+        className="anime-transform-title__en"
+        initial={reduceMotion ? undefined : { opacity: 0, filter: "blur(14px)", y: 24 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, filter: "blur(0px)", y: 0 }}
+        viewport={{ once: true, amount: 0.65 }}
+        transition={{ duration: 0.8, delay: 1.18, ease: [0.22, 1, 0.36, 1] }}
+      >
+        Stories worth
+        <br />
+        getting lost in.
+      </motion.span>
+    </span>
+  );
+}
+
 export function AnimeWorld() {
   return (
     <section id="anime" className="world world--anime" data-world="anime">
       <div className="anime-halftone" aria-hidden="true" />
+      <WorldDoodles variant="anime" />
       <div className="petal-field" aria-hidden="true">
         {petals.map((petal, index) => (
           <i
@@ -78,13 +123,7 @@ export function AnimeWorld() {
         <WorldHeading
           number="03"
           eyebrow="Anime"
-          title={
-            <>
-              Stories worth
-              <br />
-              getting lost in.
-            </>
-          }
+          title={<AnimeTransformTitle />}
           summary="Big worlds, unforgettable characters, and stories that stay with you."
         />
       </div>
@@ -92,9 +131,9 @@ export function AnimeWorld() {
       <div className="manga-layout section-shell">
         <Reveal className="manga-panel manga-panel--city">
           <AnimePosterWall />
-          <div className="manga-panel__caption">
-            <span>POSTER WALL</span>
-            <p>Original typographic posters for three favourite series.</p>
+          <div className="anime-wall-meaning">
+            <span>WHY THEY STAY</span>
+            <p>Freedom to explore. Courage to choose. Resolve to keep moving.</p>
           </div>
         </Reveal>
 

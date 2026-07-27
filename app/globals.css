@@ -4762,3 +4762,778 @@ button {
     display: none;
   }
 }
+
+/* ───────────────────────────── THEME DOODLES / PERSONAL WORLDS */
+
+.theme-doodles {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  color: currentColor;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.theme-doodles svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.theme-doodles path,
+.theme-doodles circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.theme-doodles--tech {
+  height: 100svh;
+  color: #79f7c5;
+  opacity: 0.16;
+}
+
+.theme-doodles--travel {
+  color: #164c43;
+  opacity: 0.2;
+}
+
+.theme-doodles--anime {
+  color: #ff78b6;
+  opacity: 0.12;
+}
+
+.theme-doodles--music {
+  color: #bd9aff;
+  opacity: 0.15;
+}
+
+.theme-doodles--beyond {
+  color: #1e1b18;
+  opacity: 0.12;
+}
+
+.theme-doodle__draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: theme-doodle-draw 6s ease-in-out infinite alternate;
+}
+
+.theme-doodle__draw--slow {
+  animation-duration: 9s;
+  animation-delay: -2s;
+}
+
+.theme-doodle__pulse {
+  stroke-dasharray: 7 12;
+  animation: theme-doodle-pulse 6s linear infinite;
+}
+
+.theme-doodle__float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: theme-doodle-float 5.5s ease-in-out infinite alternate;
+}
+
+.theme-doodle__rain {
+  stroke-dasharray: 8 12;
+  animation: theme-doodle-rain 2.4s linear infinite;
+}
+
+.theme-doodle__trail {
+  stroke-dasharray: 5 11;
+  animation: theme-doodle-pulse 10s linear infinite reverse;
+}
+
+.theme-doodle__slash {
+  stroke-dasharray: 0.18 0.82;
+  animation: anime-slash 2.8s ease-in-out infinite;
+}
+
+.theme-doodle__impact {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: anime-impact-ring 3.2s ease-out infinite;
+}
+
+.theme-doodle__impact--two {
+  animation-delay: -1.6s;
+}
+
+.theme-doodle__note {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: theme-doodle-note 4s ease-in-out infinite alternate;
+}
+
+.theme-doodle__orbit {
+  stroke-dasharray: 8 13;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: theme-doodle-orbit 18s linear infinite;
+}
+
+.theme-doodle__orbit--two {
+  animation-direction: reverse;
+  animation-duration: 26s;
+}
+
+@keyframes theme-doodle-draw {
+  35%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes theme-doodle-pulse {
+  to {
+    stroke-dashoffset: -38;
+  }
+}
+
+@keyframes theme-doodle-float {
+  to {
+    transform: translateY(-18px) rotate(4deg);
+  }
+}
+
+@keyframes theme-doodle-rain {
+  to {
+    stroke-dashoffset: -40;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes anime-slash {
+  0%,
+  65% {
+    opacity: 0.1;
+    stroke-dashoffset: 1;
+  }
+  78% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes anime-impact-ring {
+  from {
+    opacity: 0.72;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes theme-doodle-note {
+  to {
+    transform: translateY(-22px) rotate(-3deg);
+  }
+}
+
+@keyframes theme-doodle-orbit {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.field-notes > .theme-doodles--travel {
+  inset: 2rem 0 auto;
+  height: min(55rem, 82%);
+  opacity: 0.1;
+}
+
+.field-notes__header,
+.field-notes__grid,
+.field-notes__footer {
+  position: relative;
+  z-index: 1;
+}
+
+.field-photo__scene::before {
+  content: "ILLUSTRATED PLACEHOLDER";
+  position: absolute;
+  z-index: 6;
+  top: 0.75rem;
+  left: 0.8rem;
+  border: 1px solid rgba(16, 46, 42, 0.25);
+  border-radius: 999px;
+  background: rgba(239, 230, 210, 0.62);
+  padding: 0.35rem 0.55rem;
+  color: rgba(16, 46, 42, 0.7);
+  font-family: var(--font-mono);
+  font-size: 0.46rem;
+  letter-spacing: 0.1em;
+}
+
+.field-photo__scene::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 1rem;
+  border: 1.5px solid rgba(241, 232, 212, 0.55);
+  border-radius: 46% 54% 52% 48% / 58% 42% 58% 42%;
+  transform: rotate(-2deg);
+}
+
+.field-photo--trail .field-photo__scene::after {
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    112deg,
+    transparent 0 1.7rem,
+    rgba(225, 239, 232, 0.34) 1.75rem 1.83rem,
+    transparent 1.88rem 3.4rem
+  );
+  transform: none;
+  animation: travel-rain-pan 4s linear infinite;
+}
+
+.field-photo--river .field-photo__scene::after {
+  inset: 18% 8%;
+  border-color: rgba(239, 230, 210, 0.68);
+  border-width: 2px 0 0;
+  border-radius: 50%;
+  box-shadow:
+    0 2rem 0 -1px rgba(239, 230, 210, 0.44),
+    0 4rem 0 -1px rgba(239, 230, 210, 0.32);
+  transform: rotate(-3deg);
+}
+
+@keyframes travel-rain-pan {
+  to {
+    background-position: 3rem 4rem;
+  }
+}
+
+.anime-transform-title {
+  position: relative;
+  display: grid;
+  min-height: 1.7em;
+}
+
+.anime-transform-title__jp,
+.anime-transform-title__en {
+  grid-area: 1 / 1;
+  align-self: end;
+}
+
+.anime-transform-title__jp {
+  align-self: center;
+  color: #ff9ac7;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: 0.48em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-shadow: 0 0 2.5rem rgba(255, 92, 168, 0.45);
+}
+
+.anime-transform-title__en {
+  display: block;
+}
+
+.anime-impact-words {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.anime-impact-words span {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.075);
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", var(--font-display);
+  font-size: clamp(5rem, 10vw, 10rem);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    0.06em 0.06em 0 rgba(255, 92, 168, 0.12),
+    -0.04em -0.04em 0 rgba(117, 232, 255, 0.08);
+  animation: anime-impact-word 5.5s ease-in-out infinite;
+}
+
+.anime-impact-words span:nth-child(1) {
+  top: 2%;
+  left: -1%;
+  rotate: -9deg;
+}
+
+.anime-impact-words span:nth-child(2) {
+  top: 34%;
+  right: -2%;
+  rotate: 13deg;
+  animation-delay: -1.4s;
+}
+
+.anime-impact-words span:nth-child(3) {
+  right: 4%;
+  bottom: 3%;
+  color: rgba(255, 92, 168, 0.13);
+  rotate: -6deg;
+  animation-delay: -2.8s;
+}
+
+.anime-impact-words span:nth-child(4) {
+  bottom: 8%;
+  left: 2%;
+  animation-delay: -4.2s;
+}
+
+@keyframes anime-impact-word {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.92);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.anime-wall-meaning {
+  position: absolute;
+  z-index: 7;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(8, 6, 17, 0.82);
+  padding: 0.9rem 1rem;
+  backdrop-filter: blur(0.9rem);
+}
+
+.anime-wall-meaning span {
+  color: #ff86bd;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.anime-wall-meaning p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.music-focus-word {
+  position: relative;
+  display: inline-flex;
+  color: #c8abff;
+  text-shadow:
+    0 0 1.5rem rgba(167, 123, 255, 0.38),
+    0.06em 0.06em 0 rgba(244, 180, 93, 0.22);
+  animation: music-word-focus 4.5s ease-in-out infinite;
+}
+
+.music-focus-word::after {
+  content: "";
+  position: absolute;
+  right: 2%;
+  bottom: -0.08em;
+  left: 2%;
+  height: 0.08em;
+  border-radius: 50%;
+  background: #f3b45d;
+  transform: rotate(-1.5deg) scaleX(0.86);
+}
+
+.music-focus-word__bars {
+  position: absolute;
+  top: 0.08em;
+  right: -0.3em;
+  display: flex;
+  height: 0.24em;
+  align-items: end;
+  gap: 0.025em;
+}
+
+.music-focus-word__bars i {
+  width: 0.025em;
+  height: 100%;
+  background: #f3b45d;
+  animation: music-title-bar 0.72s ease-in-out infinite alternate;
+}
+
+.music-focus-word__bars i:nth-child(2) {
+  height: 55%;
+  animation-delay: -0.3s;
+}
+
+.music-focus-word__bars i:nth-child(3) {
+  height: 78%;
+  animation-delay: -0.5s;
+}
+
+.music-focus-word__bars i:nth-child(4) {
+  height: 42%;
+  animation-delay: -0.15s;
+}
+
+@keyframes music-word-focus {
+  0%,
+  100% {
+    filter: blur(0);
+    translate: 0 0;
+  }
+  45% {
+    filter: blur(0.4px);
+    translate: 0 -0.03em;
+  }
+}
+
+@keyframes music-title-bar {
+  to {
+    scale: 1 0.3;
+  }
+}
+
+.music-vibe-note {
+  position: relative;
+  display: grid;
+  min-height: 22rem;
+  align-content: end;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.3rem;
+  background:
+    radial-gradient(circle at 70% 14%, rgba(243, 180, 93, 0.24), transparent 8rem),
+    linear-gradient(145deg, rgba(167, 123, 255, 0.16), rgba(8, 5, 13, 0.72));
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.28);
+}
+
+.music-vibe-note > svg {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  color: #f3b45d;
+}
+
+.music-vibe-note > span {
+  color: rgba(255, 255, 255, 0.44);
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.15em;
+}
+
+.music-vibe-note strong {
+  margin-top: 0.8rem;
+  color: #c8abff;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 5vw, 4.8rem);
+  letter-spacing: -0.07em;
+  line-height: 0.76;
+}
+
+.music-vibe-note p {
+  max-width: 19rem;
+  margin: 1.2rem 0 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.favorite-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: 2rem;
+}
+
+.favorite-player__stage {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 37rem;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(circle at 76% 16%, rgba(243, 180, 93, 0.24), transparent 17rem),
+    radial-gradient(circle at 18% 84%, rgba(167, 123, 255, 0.26), transparent 21rem),
+    #120c19;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  box-shadow: 0 2.5rem 7rem rgba(0, 0, 0, 0.3);
+}
+
+.favorite-player__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.favorite-player__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.favorite-player__copy {
+  margin: auto 0 1.4rem;
+}
+
+.favorite-player__copy > span {
+  color: #f3b45d;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.favorite-player__copy strong,
+.favorite-player__copy p {
+  display: block;
+}
+
+.favorite-player__copy strong {
+  max-width: 12ch;
+  margin-top: 0.8rem;
+  color: #d3bdff;
+  font-family: var(--font-display);
+  font-size: clamp(3.8rem, 8vw, 8rem);
+  letter-spacing: -0.075em;
+  line-height: 0.76;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.favorite-player__copy p {
+  margin: 1rem 0 0;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.8rem;
+}
+
+.favorite-player__wave {
+  display: flex;
+  height: 4.2rem;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 1.25rem;
+}
+
+.favorite-player__wave i {
+  width: 100%;
+  height: var(--wave-height);
+  min-height: 10%;
+  transform-origin: center;
+  border-radius: 999px;
+  background: linear-gradient(#c6a8ff, #f3b45d);
+  animation: favorite-wave 0.85s ease-in-out var(--wave-delay) infinite alternate;
+}
+
+@keyframes favorite-wave {
+  to {
+    opacity: 0.4;
+    scale: 1 0.26;
+  }
+}
+
+.favorite-player iframe {
+  display: block;
+  border: 0;
+  border-radius: 0.8rem;
+  background: #1c1622;
+}
+
+.favorite-track-list {
+  display: grid;
+  align-content: stretch;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favorite-track-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.7rem;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.025);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.favorite-track-list li:has(button.is-active) {
+  border-color: rgba(198, 168, 255, 0.62);
+  background: rgba(167, 123, 255, 0.11);
+  transform: translateX(-0.3rem);
+}
+
+.favorite-track-list button {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1.4rem;
+  gap: 0.8rem;
+  align-items: center;
+  min-width: 0;
+  min-height: 6.35rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.9rem 0.8rem 0.9rem 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.favorite-track-list button > span:first-child {
+  color: #a77bff;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+}
+
+.favorite-track-list button > span:nth-child(2) {
+  min-width: 0;
+}
+
+.favorite-track-list strong,
+.favorite-track-list small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.favorite-track-list strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.favorite-track-list small {
+  margin-top: 0.3rem;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.68rem;
+}
+
+.favorite-track-list button > svg {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.favorite-track-list button.is-active > svg {
+  color: #f3b45d;
+}
+
+.favorite-track-list li > a {
+  display: grid;
+  place-items: center;
+  border-left: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.favorite-track-list button:focus-visible,
+.favorite-track-list li > a:focus-visible {
+  outline: 2px solid #f3b45d;
+  outline-offset: -4px;
+}
+
+@media (max-width: 800px) {
+  .theme-doodles {
+    opacity: 0.09;
+  }
+
+  .anime-transform-title {
+    min-height: 2.45em;
+  }
+
+  .anime-transform-title__jp {
+    font-size: 0.38em;
+  }
+
+  .anime-wall-meaning {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .favorite-player {
+    grid-template-columns: 1fr;
+  }
+
+  .favorite-player__stage {
+    min-height: 32rem;
+  }
+
+  .favorite-track-list li:has(button.is-active) {
+    transform: none;
+  }
+
+  .favorite-track-list button {
+    min-height: 5.5rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .world--mountains .field-notes,
+  .world--anime .anime-intro,
+  .world--anime .manga-layout,
+  .world--anime .anime-index,
+  .world--music .music-intro,
+  .world--music .listening-notes,
+  .world--elsewhere .elsewhere-intro,
+  .world--elsewhere .side-quest-grid {
+    padding-right: max(var(--page-gutter), 13rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .music-vibe-note {
+    min-height: 18rem;
+  }
+
+  .favorite-player__copy strong {
+    font-size: clamp(3.4rem, 17vw, 5.4rem);
+  }
+
+  .favorite-player__stage {
+    min-height: 29rem;
+    padding: 1rem;
+  }
+
+  .favorite-player__wave {
+    height: 3rem;
+  }
+
+  .favorite-player iframe {
+    height: 152px;
+  }
+
+  .favorite-track-list button {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
+    gap: 0.55rem;
+    padding-left: 0.75rem;
+  }
+
+  .anime-impact-words span {
+    font-size: clamp(4rem, 24vw, 7rem);
+  }
+}

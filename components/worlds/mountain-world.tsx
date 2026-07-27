@@ -7,10 +7,11 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { Camera, Footprints, Map, TrainFront } from "lucide-react";
+import { Camera, CloudRain, Flower2, Footprints, Map, Waves } from "lucide-react";
 import { travelMoments } from "@/data/content";
 import { Reveal } from "@/components/motion/reveal";
 import { WorldHeading } from "@/components/journey/world-heading";
+import { WorldDoodles } from "@/components/worlds/world-doodles";
 
 function RidgeLines() {
   return (
@@ -73,6 +74,7 @@ export function MountainWorld() {
       <div className="mountain-story">
         <div className="mountain-stage" aria-hidden="true">
           <div className="mountain-sky" />
+          <WorldDoodles variant="travel" />
           <motion.div className="mountain-sun" style={{ y: sunY }} />
           <div className="mountain-cloud mountain-cloud--one" />
           <div className="mountain-cloud mountain-cloud--two" />
@@ -95,25 +97,29 @@ export function MountainWorld() {
               eyebrow="Travel"
               title={
                 <>
-                  Go somewhere
+                  Let nature
                   <br />
-                  new.
+                  set the pace.
                 </>
               }
-              summary="New roads, unfamiliar places, and enough time to notice them."
+              summary="Rain on the leaves, long trails, warm beaches, wild flowers, and conversations with the people who make a place feel alive."
             />
             <div className="mountain-intro__weather">
               <div>
-                <TrainFront size={18} />
-                <span>Roads and rail</span>
+                <CloudRain size={18} />
+                <span>Rainy days</span>
               </div>
               <div>
                 <Footprints size={18} />
-                <span>Explore on foot</span>
+                <span>Hike the trail</span>
               </div>
               <div>
-                <Camera size={18} />
-                <span>Keep a frame</span>
+                <Waves size={18} />
+                <span>Warm coasts</span>
+              </div>
+              <div>
+                <Flower2 size={18} />
+                <span>Notice the flowers</span>
               </div>
             </div>
           </div>
@@ -138,11 +144,13 @@ export function MountainWorld() {
       </div>
 
       <div className="field-notes section-shell">
+        <WorldDoodles variant="travel" />
         <Reveal className="field-notes__header">
           <span>HOW I LIKE TO TRAVEL</span>
           <p>
-            No race through a checklist. Take the slower route, walk around,
-            and leave with a few photographs worth keeping.
+            Close to nature and never rushing through a checklist. I want the
+            rain, the climb, the warmth of the shore, the scent of flowers,
+            and enough time to meet the locals.
           </p>
         </Reveal>
         <div className="field-notes__grid">
@@ -153,8 +161,8 @@ export function MountainWorld() {
               <span className="field-photo__land field-photo__land--front" />
             </div>
             <div>
-              <span>06:12</span>
-              <strong>Start early</strong>
+              <span>PHOTO / 01</span>
+              <strong>Rain in the hills</strong>
             </div>
           </Reveal>
           <Reveal className="field-photo field-photo--trail" delay={0.08}>
@@ -165,8 +173,8 @@ export function MountainWorld() {
               <span className="field-photo__tree field-photo__tree--three" />
             </div>
             <div>
-              <span>08:47</span>
-              <strong>Take the long road</strong>
+              <span>PHOTO / 02</span>
+              <strong>The longer trail</strong>
             </div>
           </Reveal>
           <Reveal className="field-photo field-photo--river" delay={0.16}>
@@ -176,8 +184,8 @@ export function MountainWorld() {
               <span className="field-photo__riverline" />
             </div>
             <div>
-              <span>16:31</span>
-              <strong>Stop for the view</strong>
+              <span>PHOTO / 03</span>
+              <strong>Warmth by the water</strong>
             </div>
           </Reveal>
         </div>

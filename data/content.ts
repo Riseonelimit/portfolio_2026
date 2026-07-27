@@ -175,18 +175,18 @@ export const education = [
 export const travelMoments = [
   {
     number: "01",
-    title: "Take the window seat",
-    text: "The journey starts before arrival. Long roads, changing light, and unfamiliar places are part of the memory.",
+    title: "Stay for the rain",
+    text: "I like the world when rain slows it down: wet leaves, quiet roads, cool air, and the smell of earth returning.",
   },
   {
     number: "02",
-    title: "Walk the place",
-    text: "The best way to understand somewhere new is slowly, on foot, without trying to optimise every hour.",
+    title: "Follow the trail",
+    text: "Hiking makes a place feel earned. I would rather take the longer path, notice the flowers, and let the view arrive slowly.",
   },
   {
     number: "03",
-    title: "Keep one good frame",
-    text: "Photos bring back what an itinerary cannot: the light, the weather, and the feeling of being there.",
+    title: "Meet the place",
+    text: "Warm beaches, local food, small conversations, and time with the people who call a place home matter more than a checklist.",
   },
 ] as const;
 
@@ -213,26 +213,41 @@ export const animeSeries = [
   },
 ] as const;
 
-export const musicConnections = [
+export const favoriteTracks = [
   {
-    context: "Product",
-    detail: "Sur App",
-    meaning: "An Indian classical music learning experience for mobile.",
+    number: "01",
+    title: "Arz Kiya Hai",
+    artist: "Anuv Jain · Coke Studio Bharat",
+    spotifyId: "1bMkimTb47umgNP6xCi4A1",
+    feeling: "Soft light",
   },
   {
-    context: "Learning",
-    detail: "Ragas & alankars",
-    meaning: "Helped deliver interactive learning features around core concepts.",
+    number: "02",
+    title: "HAPPY",
+    artist: "NF",
+    spotifyId: "3ZEno9fORwMA1HPecdLi0R",
+    feeling: "Honest energy",
   },
   {
-    context: "Build",
-    detail: "Flutter",
-    meaning: "Self-learned Flutter while contributing to the app.",
+    number: "03",
+    title: "O Rangrez",
+    artist: "Shankar-Ehsaan-Loy · Shreya Ghoshal · Javed Bashir",
+    spotifyId: "3rYZNvm6IXPIPIx9BPBQ18",
+    feeling: "Colour and longing",
   },
   {
-    context: "Every day",
-    detail: "Headphones",
-    meaning: "Music is part of focused work, travel, and slowing down.",
+    number: "04",
+    title: "Bairan",
+    artist: "Banjaare",
+    spotifyId: "0RsH8g8DxdYZgdGcod5I36",
+    feeling: "On repeat",
+  },
+  {
+    number: "05",
+    title: "Sheesha",
+    artist: "Mitta Ror · Swara Verma",
+    spotifyId: "5f7bwVUH1fw7bhzQnby47c",
+    feeling: "Late-night pulse",
   },
 ] as const;
 
@@ -248,7 +263,7 @@ export const worlds = [
   { id: "travel", short: "02", label: "Travel", title: "Travel" },
   { id: "anime", short: "03", label: "Anime", title: "Anime" },
   { id: "music", short: "04", label: "Music", title: "Music" },
-  { id: "elsewhere", short: "05", label: "More", title: "More" },
+  { id: "elsewhere", short: "05", label: "Beyond", title: "Beyond" },
 ] as const;
 
 export type WorldId = (typeof worlds)[number]["id"];

@@ -17,6 +17,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { WorldHeading } from "@/components/journey/world-heading";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { WorldDoodles } from "@/components/worlds/world-doodles";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -36,12 +37,7 @@ export function ElsewhereWorld() {
       className="world world--elsewhere"
       data-world="elsewhere"
     >
-      <div className="elsewhere-doodles" aria-hidden="true">
-        <span>✦</span>
-        <span>↗</span>
-        <span>◎</span>
-        <span>~</span>
-      </div>
+      <WorldDoodles variant="beyond" />
 
       <div className="elsewhere-intro section-shell">
         <WorldHeading
