@@ -6128,7 +6128,7 @@ button {
   }
 }
 
-/* ───────────────────────────── ANIME / INTERACTIVE ARCHIVE */
+/* ───────────────────────────── ANIME / MANGA SEQUENCE */
 
 .journey-transition--frames {
   background: linear-gradient(#efe6d2 0%, #6e6873 45%, #08090f 100%);
@@ -6253,7 +6253,7 @@ button {
 .anime-archive {
   position: relative;
   z-index: 2;
-  padding-bottom: clamp(9rem, 14vw, 14rem);
+  padding-bottom: 0;
 }
 
 .anime-archive__header {
@@ -6265,8 +6265,7 @@ button {
   padding: clamp(1.5rem, 3vw, 2.4rem) 0 clamp(3rem, 6vw, 5rem);
 }
 
-.anime-archive__header > span,
-.anime-index__intro > span {
+.anime-archive__header > span {
   align-self: start;
   color: #ff7950;
   font-family: var(--font-mono);
@@ -6292,97 +6291,59 @@ button {
   line-height: 1.65;
 }
 
-.anime-archive__experience {
-  display: grid;
-  grid-template-columns: minmax(15rem, 0.3fr) minmax(0, 1fr);
-  min-height: 46rem;
-  border-top: 1px solid rgba(243, 238, 227, 0.24);
-  border-bottom: 1px solid rgba(243, 238, 227, 0.24);
-}
-
-.anime-archive__tabs {
-  display: grid;
-  grid-template-rows: repeat(4, 1fr);
-  min-width: 0;
-}
-
-.anime-archive__tabs button {
+.anime-sequence {
   position: relative;
+  height: 400svh;
+}
+
+.anime-sequence__sticky {
+  position: sticky;
+  top: 0;
   display: grid;
-  min-width: 0;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  align-content: center;
-  gap: 0.35rem 0.8rem;
-  border: 0;
-  border-bottom: 1px solid rgba(243, 238, 227, 0.14);
-  background: transparent;
-  color: rgba(243, 238, 227, 0.42);
-  padding: 1.25rem clamp(1rem, 2.5vw, 2rem);
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color 240ms ease,
-    color 240ms ease;
-}
-
-.anime-archive__tabs button:last-child {
-  border-bottom: 0;
-}
-
-.anime-archive__tabs button::before {
-  content: "";
-  position: absolute;
-  top: 18%;
-  bottom: 18%;
-  left: 0;
-  width: 2px;
-  background: #ff6d3f;
-  scale: 1 0;
-  transform-origin: center;
-  transition: scale 280ms var(--ease-out-expo);
-}
-
-.anime-archive__tabs button.is-active {
-  background: rgba(243, 238, 227, 0.045);
-  color: #f3eee3;
-}
-
-.anime-archive__tabs button.is-active::before {
-  scale: 1;
-}
-
-.anime-archive__tabs button > span {
-  grid-row: 1 / 3;
-  color: #ff7950;
-  font-family: var(--font-mono);
-  font-size: 0.52rem;
-}
-
-.anime-archive__tabs strong {
+  height: 100svh;
+  place-items: center;
   overflow: hidden;
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.75rem);
-  letter-spacing: -0.035em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.anime-archive__tabs small {
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.anime-sequence__stack {
+  position: relative;
+  width: 100%;
+  height: min(78svh, 50rem);
+  min-height: 42rem;
+  perspective: 1200px;
 }
 
 .anime-archive__stage {
   position: relative;
   min-width: 0;
-  min-height: 46rem;
   overflow: hidden;
-  border-left: 1px solid rgba(243, 238, 227, 0.24);
   background-color: #171823;
   color: #f8f0df;
   isolation: isolate;
+}
+
+.anime-chapter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 1px solid rgba(243, 238, 227, 0.34);
+  transform-origin: center bottom;
+  will-change: clip-path, transform, opacity;
+}
+
+.anime-chapter:not(:first-child) {
+  clip-path: inset(100% 0% 0% 0%);
+}
+
+.anime-chapter::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  pointer-events: none;
 }
 
 .anime-stage__art,
@@ -6400,13 +6361,6 @@ button {
 .anime-stage__art i {
   position: absolute;
   display: block;
-  transition:
-    inset 650ms var(--ease-out-expo),
-    width 650ms var(--ease-out-expo),
-    height 650ms var(--ease-out-expo),
-    border-radius 650ms var(--ease-out-expo),
-    background-color 450ms ease,
-    transform 650ms var(--ease-out-expo);
 }
 
 .anime-stage__impact {
@@ -6420,14 +6374,6 @@ button {
   letter-spacing: -0.16em;
   line-height: 0.75;
   opacity: 0.1;
-  animation: anime-impact-enter 620ms var(--ease-out-expo) both;
-}
-
-@keyframes anime-impact-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(8%, -6%, 0) scale(1.08);
-  }
 }
 
 .anime-stage__meta {
@@ -6443,6 +6389,28 @@ button {
   font-size: 0.55rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.anime-chapter__progress {
+  position: absolute;
+  z-index: 5;
+  top: clamp(1.2rem, 3vw, 2.4rem);
+  left: 50%;
+  display: flex;
+  width: min(10rem, 24%);
+  gap: 0.35rem;
+  translate: -50% 0;
+}
+
+.anime-chapter__progress i {
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.18;
+}
+
+.anime-chapter__progress i.is-filled {
+  opacity: 0.82;
 }
 
 .anime-stage__copy {
@@ -6488,10 +6456,10 @@ button {
   bottom: clamp(1.2rem, 3vw, 2.4rem);
   left: clamp(1.2rem, 3vw, 2.4rem);
   display: grid;
-  grid-template-columns: auto minmax(12rem, 27rem);
+  grid-template-columns: auto minmax(12rem, 24rem);
   align-items: end;
-  justify-content: space-between;
-  gap: 2rem;
+  justify-content: start;
+  gap: clamp(2rem, 6vw, 6rem);
   border-top: 1px solid currentColor;
   padding-top: 1rem;
 }
@@ -6663,117 +6631,90 @@ button {
   border-radius: 50%;
 }
 
-.anime-creed {
+.anime-finale {
   position: relative;
   z-index: 2;
+  padding-top: clamp(9rem, 14vw, 14rem);
+  padding-bottom: clamp(11rem, 17vw, 18rem);
+}
+
+.anime-finale__quote {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(1.5rem, 4vw, 4rem);
   border-top: 1px solid rgba(243, 238, 227, 0.2);
   border-bottom: 1px solid rgba(243, 238, 227, 0.2);
-  padding-top: clamp(3rem, 6vw, 5rem);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
 }
 
-.anime-creed svg {
+.anime-finale__quote svg {
   color: #ff7950;
 }
 
-.anime-creed blockquote {
+.anime-finale__quote blockquote {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.3rem, 5.8vw, 6rem);
+  font-size: clamp(2.4rem, 6vw, 6.3rem);
   font-weight: 760;
-  letter-spacing: -0.06em;
-  line-height: 0.92;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
 }
 
-.anime-creed > span {
-  align-self: end;
+.anime-finale__quote > span,
+.anime-finale__closing > span {
   color: rgba(243, 238, 227, 0.48);
   font-family: var(--font-mono);
   font-size: 0.55rem;
   letter-spacing: 0.14em;
 }
 
-.anime-index {
-  position: relative;
-  z-index: 2;
-  contain-intrinsic-size: auto 58rem;
-  padding-top: clamp(9rem, 14vw, 14rem);
-  padding-bottom: clamp(11rem, 17vw, 17rem);
+.anime-finale__quote > span {
+  align-self: end;
 }
 
-.anime-index__intro {
-  grid-template-columns: minmax(10rem, 0.45fr) minmax(0, 1.55fr);
-  align-items: end;
-  gap: 2rem;
-  border-bottom: 0;
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-
-.anime-index__intro h3 {
-  font-size: clamp(3rem, 7vw, 7.5rem);
-  line-height: 0.82;
-}
-
-.anime-reading-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.anime-reading-list li {
+.anime-finale__closing {
   display: grid;
-  grid-template-columns: 3rem minmax(11rem, 0.65fr) minmax(7rem, 0.35fr) minmax(18rem, 1fr);
-  align-items: center;
-  gap: clamp(1rem, 3vw, 3rem);
-  border-top: 1px solid rgba(243, 238, 227, 0.17);
-  padding: clamp(1.5rem, 3vw, 2.4rem) 0;
+  grid-template-columns: minmax(9rem, 0.4fr) minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  margin-top: clamp(9rem, 15vw, 16rem);
+  border-top: 1px solid rgba(243, 238, 227, 0.2);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.anime-reading-list li:last-child {
-  border-bottom: 1px solid rgba(243, 238, 227, 0.17);
-}
-
-.anime-reading-list li > span {
+.anime-finale__closing > span {
+  align-self: start;
   color: #ff7950;
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
 }
 
-.anime-reading-list strong {
+.anime-finale__closing h3 {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.8vw, 2.8rem);
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-}
-
-.anime-reading-list em {
-  color: rgba(243, 238, 227, 0.5);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-style: normal;
-  letter-spacing: 0.12em;
+  font-size: clamp(3.4rem, 6.5vw, 7.2rem);
+  font-weight: 840;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
   text-transform: uppercase;
 }
 
-.anime-reading-list p {
+.anime-finale__closing p {
+  max-width: 28rem;
   margin: 0;
-  color: rgba(243, 238, 227, 0.64);
-  font-size: 0.84rem;
-  line-height: 1.55;
+  color: rgba(243, 238, 227, 0.66);
+  font-size: 0.94rem;
+  line-height: 1.65;
 }
 
-.anime-next {
-  margin-top: 4rem;
-  color: #f3eee3;
+.anime-finale__closing .anime-next {
+  grid-column: 3;
+  width: fit-content;
+  margin-top: 1.5rem;
 }
 
 @media (min-width: 1100px) {
   .world--anime .anime-archive,
-  .world--anime .anime-creed {
+  .world--anime .anime-finale {
     padding-right: max(var(--page-gutter), 13rem);
   }
 }
@@ -6797,12 +6738,13 @@ button {
     grid-column: 2;
   }
 
-  .anime-archive__experience {
-    grid-template-columns: minmax(13rem, 0.26fr) minmax(0, 1fr);
+  .anime-finale__closing {
+    grid-template-columns: minmax(8rem, 0.4fr) minmax(0, 1.4fr);
   }
 
-  .anime-reading-list li {
-    grid-template-columns: 2.5rem minmax(10rem, 0.7fr) minmax(7rem, 0.3fr) 1fr;
+  .anime-finale__closing p,
+  .anime-finale__closing .anime-next {
+    grid-column: 2;
   }
 }
 
@@ -6818,7 +6760,6 @@ button {
   }
 
   .anime-quote-band {
-    grid-template-columns: 1fr;
     max-width: none;
     margin-top: 0;
   }
@@ -6832,59 +6773,59 @@ button {
     grid-column: auto;
   }
 
-  .anime-archive__experience {
-    grid-template-columns: 1fr;
+  .anime-sequence {
+    height: auto;
+  }
+
+  .anime-sequence__sticky {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .anime-sequence__stack {
+    display: grid;
+    height: auto;
     min-height: 0;
+    gap: 1rem;
+    perspective: none;
   }
 
-  .anime-archive__tabs {
-    grid-template-rows: none;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .anime-archive__tabs button {
-    min-height: 6.5rem;
-    border-right: 1px solid rgba(243, 238, 227, 0.14);
-  }
-
-  .anime-archive__tabs button:nth-child(2n) {
-    border-right: 0;
-  }
-
-  .anime-archive__stage {
+  .anime-chapter,
+  .anime-chapter:not(:first-child) {
+    position: relative;
+    inset: auto;
     min-height: 42rem;
-    border-top: 1px solid rgba(243, 238, 227, 0.24);
-    border-left: 0;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .anime-stage__copy h3 {
     font-size: clamp(4.7rem, 15vw, 8rem);
   }
 
-  .anime-stage__footer {
-    grid-template-columns: auto minmax(12rem, 22rem);
+  .anime-finale {
+    padding-top: 8rem;
   }
 
-  .anime-creed {
+  .anime-finale__quote {
     grid-template-columns: auto minmax(0, 1fr);
   }
 
-  .anime-creed > span {
+  .anime-finale__quote > span {
     grid-column: 2;
   }
 
-  .anime-index__intro {
+  .anime-finale__closing {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 9rem;
   }
 
-  .anime-reading-list li {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    gap: 0.7rem 1rem;
-  }
-
-  .anime-reading-list em,
-  .anime-reading-list p {
-    grid-column: 2;
+  .anime-finale__closing p,
+  .anime-finale__closing .anime-next {
+    grid-column: auto;
   }
 }
 
@@ -6902,28 +6843,23 @@ button {
     font-size: clamp(2.8rem, 14vw, 4.5rem);
   }
 
-  .anime-archive__tabs button {
-    min-height: 5.7rem;
-    grid-template-columns: 1.4rem minmax(0, 1fr);
-    gap: 0.3rem 0.45rem;
-    padding: 0.85rem 0.7rem;
+  .anime-sequence__stack {
+    gap: 0.75rem;
   }
 
-  .anime-archive__tabs strong {
-    font-size: 1rem;
-  }
-
-  .anime-archive__tabs small {
-    font-size: 0.44rem;
-  }
-
-  .anime-archive__stage {
+  .anime-chapter,
+  .anime-chapter:not(:first-child) {
     min-height: 37rem;
   }
 
   .anime-stage__impact {
     top: 7%;
     font-size: clamp(7rem, 42vw, 11rem);
+  }
+
+  .anime-chapter__progress {
+    top: 1.25rem;
+    width: 24%;
   }
 
   .anime-stage__copy {
@@ -6939,11 +6875,7 @@ button {
     font-size: 0.82rem;
   }
 
-  .anime-stage__footer {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-  }
-
+  .anime-stage__footer,
   .anime-archive__stage--bleach .anime-stage__footer {
     grid-template-columns: 1fr;
     justify-content: stretch;
@@ -6954,20 +6886,48 @@ button {
     font-size: 0.68rem;
   }
 
-  .anime-creed {
+  .anime-finale__quote {
     grid-template-columns: 1fr;
     gap: 1.2rem;
   }
 
-  .anime-creed > span {
+  .anime-finale__quote > span {
     grid-column: auto;
   }
 
-  .anime-creed blockquote {
+  .anime-finale__quote blockquote {
     font-size: clamp(2.2rem, 11vw, 3.5rem);
   }
 
-  .anime-index__intro h3 {
-    font-size: clamp(3rem, 15vw, 4.8rem);
+  .anime-finale__closing h3 {
+    font-size: clamp(3rem, 14vw, 4.8rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 801px) {
+  .anime-sequence {
+    height: auto;
+  }
+
+  .anime-sequence__sticky {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .anime-sequence__stack {
+    display: grid;
+    height: auto;
+    min-height: 0;
+    gap: 1rem;
+  }
+
+  .anime-chapter,
+  .anime-chapter:not(:first-child) {
+    position: relative;
+    min-height: 44rem;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { ArrowUpRight, Quote } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
@@ -130,9 +130,119 @@ function AnimeTitle() {
   );
 }
 
+function AnimeChapter({
+  series,
+  index,
+}: {
+  series: (typeof animeWorlds)[number];
+  index: number;
+}) {
+  return (
+    <article
+      className={`anime-archive__stage anime-archive__stage--${series.id} anime-chapter`}
+    >
+      <div className="anime-stage__art" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+      <span className="anime-stage__impact" aria-hidden="true">
+        {series.impact}
+      </span>
+      <div className="anime-stage__meta">
+        <span>CHAPTER {String(index + 1).padStart(2, "0")} / 04</span>
+        <span>{series.genre}</span>
+      </div>
+      <div className="anime-chapter__progress" aria-hidden="true">
+        {animeWorlds.map((world, progressIndex) => (
+          <i
+            className={progressIndex <= index ? "is-filled" : undefined}
+            key={world.id}
+          />
+        ))}
+      </div>
+      <div className="anime-stage__copy">
+        <span lang="ja">{series.japanese}</span>
+        <h3>{series.title}</h3>
+        <p>{series.reason}</p>
+      </div>
+      <div className="anime-stage__footer">
+        <strong>{series.keyword}</strong>
+        <span>{series.note}</span>
+      </div>
+    </article>
+  );
+}
+
 export function AnimeWorld() {
-  const [activeSeries, setActiveSeries] = useState(0);
-  const selected = animeWorlds[activeSeries];
+  const sequenceRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    const sequence = sequenceRef.current;
+
+    if (reduceMotion || !sequence) {
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+
+    const context = gsap.context(() => {
+      media.add("(min-width: 801px)", () => {
+        const chapters = gsap.utils.toArray<HTMLElement>(".anime-chapter");
+
+        if (chapters.length < 2) {
+          return;
+        }
+
+        gsap.set(chapters, {
+          zIndex: (index) => index + 1,
+        });
+        gsap.set(chapters.slice(1), {
+          clipPath: "inset(100% 0% 0% 0%)",
+          yPercent: 7,
+        });
+
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: sequence,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.75,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        chapters.slice(1).forEach((chapter, index) => {
+          timeline
+            .to(
+              chapters[index],
+              {
+                opacity: 0.32,
+                scale: 0.94,
+                ease: "none",
+              },
+              index,
+            )
+            .to(
+              chapter,
+              {
+                clipPath: "inset(0% 0% 0% 0%)",
+                yPercent: 0,
+                ease: "none",
+              },
+              index,
+            );
+        });
+      });
+    }, sequence);
+
+    return () => {
+      media.revert();
+      context.revert();
+    };
+  }, [reduceMotion]);
 
   return (
     <section
@@ -156,106 +266,58 @@ export function AnimeWorld() {
 
       <div className="anime-archive section-shell">
         <Reveal className="anime-archive__header">
-          <span>MY ANIME ARCHIVE</span>
+          <span>THE MANGA SEQUENCE</span>
           <h3>
-            Four worlds.
+            Four chapters.
             <br />
-            Four different pulls.
+            One endless opening.
           </h3>
           <p>
-            I come back for the sense of freedom, the weight of a difficult
-            choice, unmistakable style, and characters who keep growing.
+            Scroll to turn the page. Each world leaves me with something
+            different: freedom, choice, resolve, or growth.
           </p>
         </Reveal>
 
-        <div className="anime-archive__experience">
-          <div
-            className="anime-archive__tabs"
-            role="tablist"
-            aria-label="Choose an anime world"
-          >
-            {animeWorlds.map((series, index) => (
-              <button
-                type="button"
-                role="tab"
-                aria-controls="anime-archive-stage"
-                aria-selected={activeSeries === index}
-                className={activeSeries === index ? "is-active" : undefined}
-                key={series.id}
-                onClick={() => setActiveSeries(index)}
-                onFocus={() => setActiveSeries(index)}
-                onPointerEnter={() => setActiveSeries(index)}
-              >
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <strong>{series.title}</strong>
-                <small>{series.keyword}</small>
-              </button>
-            ))}
+        <div ref={sequenceRef} className="anime-sequence">
+          <div className="anime-sequence__sticky">
+            <div className="anime-sequence__stack">
+              {animeWorlds.map((series, index) => (
+                <AnimeChapter
+                  series={series}
+                  index={index}
+                  key={series.id}
+                />
+              ))}
+            </div>
           </div>
-
-          <article
-            id="anime-archive-stage"
-            role="tabpanel"
-            className={`anime-archive__stage anime-archive__stage--${selected.id}`}
-          >
-            <div className="anime-stage__art" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
-            <span
-              className="anime-stage__impact"
-              aria-hidden="true"
-              key={selected.id}
-            >
-              {selected.impact}
-            </span>
-            <div className="anime-stage__meta">
-              <span>WORLD {String(activeSeries + 1).padStart(2, "0")} / 04</span>
-              <span>{selected.genre}</span>
-            </div>
-            <div className="anime-stage__copy">
-              <span lang="ja">{selected.japanese}</span>
-              <h3>{selected.title}</h3>
-              <p>{selected.reason}</p>
-            </div>
-            <div className="anime-stage__footer">
-              <strong>{selected.keyword}</strong>
-              <span>{selected.note}</span>
-            </div>
-          </article>
         </div>
       </div>
 
-      <Reveal className="anime-creed section-shell">
-        <Quote size={24} />
-        <blockquote>
-          “As long as I live, there are infinite chances.”
-        </blockquote>
-        <span>ONE PIECE</span>
-      </Reveal>
-
-      <div className="anime-index section-shell">
-        <div className="anime-index__intro">
-          <span>WHAT STAYS WITH ME</span>
-          <h3>More than a watchlist.</h3>
-        </div>
-        <Reveal>
-          <ol className="anime-reading-list">
-            {animeWorlds.map((series, index) => (
-              <li key={series.id}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <strong>{series.title}</strong>
-                <em>{series.keyword}</em>
-                <p>{series.note}</p>
-              </li>
-            ))}
-          </ol>
+      <div className="anime-finale section-shell">
+        <Reveal className="anime-finale__quote">
+          <Quote size={24} />
+          <blockquote>
+            “As long as I live, there are infinite chances.”
+          </blockquote>
+          <span>ONE PIECE</span>
         </Reveal>
-        <a href="#music" className="anime-next">
-          Next: music
-          <ArrowUpRight size={18} />
-        </a>
+        <Reveal className="anime-finale__closing">
+          <span>END OF CHAPTER 03</span>
+          <h3>
+            Not shows I finished.
+            <br />
+            Worlds I still carry.
+          </h3>
+          <p>
+            I remember the feeling of these stories more than the episode
+            count—the courage, the losses, the style, and the reasons to keep
+            moving.
+          </p>
+          <a href="#music" className="anime-next">
+            Next: music
+            <ArrowUpRight size={18} />
+          </a>
+        </Reveal>
       </div>
     </section>
   );
