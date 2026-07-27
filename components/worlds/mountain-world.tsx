@@ -1,12 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Camera, CloudRain, Flower2, Footprints, Map, Waves } from "lucide-react";
@@ -42,67 +37,67 @@ const travelChapters = [
   },
 ] as const;
 
-function NatureAtlas() {
+const travelMemories = [
+  {
+    id: "rain",
+    number: "01",
+    title: "Monsoon glass",
+    text: "Quiet roads after the first rain",
+  },
+  {
+    id: "bloom",
+    number: "02",
+    title: "Small wonders",
+    text: "I stop when something is worth noticing",
+  },
+  {
+    id: "warmth",
+    number: "03",
+    title: "Last light",
+    text: "Warm air and nowhere else to be",
+  },
+  {
+    id: "local",
+    number: "04",
+    title: "Shared evenings",
+    text: "A place begins with the people I meet",
+  },
+] as const;
+
+function TravelMemoryReel() {
   return (
-    <svg
-      className="nature-atlas__map"
-      viewBox="0 0 1600 900"
-      preserveAspectRatio="xMidYMax slice"
-      aria-hidden="true"
-    >
-      <path
-        className="nature-atlas__land nature-atlas__land--far"
-        d="M0 472c174-72 308-71 443-18 147 58 231 58 376-23 166-93 312-82 456-9 113 57 214 68 325 24v454H0Z"
-      />
-      <path
-        className="nature-atlas__land nature-atlas__land--middle"
-        d="M0 574c139-74 275-93 417-31 154 67 286 66 425-9 143-77 286-82 429-5 118 64 227 71 329 30v341H0Z"
-      />
-      <path
-        className="nature-atlas__land nature-atlas__land--near"
-        d="M0 709c177-88 339-96 486-23 151 75 294 80 432 14 181-87 337-82 682 51v149H0Z"
-      />
-      <path
-        className="nature-atlas__water"
-        d="M836 435c-58 71-53 122 15 153 87 39 108 91 58 156-45 58-44 110 15 156h196c-83-74-92-138-25-192 83-67 59-137-73-208-65-34-65-76 0-125Z"
-      />
-      <g className="nature-atlas__contours">
-        <path d="M86 515c118-88 230-91 337-9s219 77 335-9" />
-        <path d="M42 555c135-103 265-108 389-13s251 89 379-12" />
-        <path d="M1052 494c120-88 234-91 341-7 69 54 126 69 171 47" />
-        <path d="M1001 539c148-111 283-112 405-4 65 57 117 72 158 45" />
-        <path d="M133 692c107-58 211-51 311 20s208 80 326 29" />
-      </g>
-      <path
-        className="nature-atlas__route"
-        pathLength="1"
-        d="M235 644c162-167 324-154 460-13 115 119 213 136 330 42 111-90 196-105 340-33"
-      />
-      <g className="nature-atlas__marker nature-atlas__marker--rain">
-        <circle cx="235" cy="644" r="10" />
-        <circle cx="235" cy="644" r="23" />
-        <text x="257" y="626">RAIN</text>
-      </g>
-      <g className="nature-atlas__marker nature-atlas__marker--trail">
-        <circle cx="697" cy="632" r="10" />
-        <circle cx="697" cy="632" r="23" />
-        <text x="719" y="612">TRAIL</text>
-      </g>
-      <g className="nature-atlas__marker nature-atlas__marker--tide">
-        <circle cx="1365" cy="640" r="10" />
-        <circle cx="1365" cy="640" r="23" />
-        <text x="1388" y="620">TIDE</text>
-      </g>
-      <g className="nature-atlas__rain">
-        <path d="m116 270-30 52m88-88-30 52m99-24-30 52m83-14-30 52m-96 9-30 52" />
-      </g>
-      <g className="nature-atlas__flowers">
-        <path d="M1168 711v74m-27-48c21-2 30 13 27 30m27-38c-22 2-30 16-27 34" />
-        <circle cx="1168" cy="704" r="13" />
-        <path d="M1250 748v54m-20-35c16-2 23 9 20 22m20-29c-16 2-22 12-20 26" />
-        <circle cx="1250" cy="742" r="10" />
-      </g>
-    </svg>
+    <div className="travel-memory-reel">
+      <div className="memory-reel">
+        <div className="memory-reel__edge memory-reel__edge--top" />
+        <div className="memory-reel__track">
+          {travelMemories.map((memory) => (
+            <figure
+              className={`memory-frame memory-frame--${memory.id}`}
+              key={memory.id}
+            >
+              <div className="memory-frame__visual">
+                <span
+                  className={`memory-scene memory-scene--${memory.id}`}
+                  aria-hidden="true"
+                >
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </div>
+              <figcaption className="memory-frame__caption">
+                <span>{memory.number}</span>
+                <div>
+                  <strong>{memory.title}</strong>
+                  <small>{memory.text}</small>
+                </div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="memory-reel__edge memory-reel__edge--bottom" />
+      </div>
+    </div>
   );
 }
 
@@ -111,25 +106,6 @@ export function MountainWorld() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [activeChapter, setActiveChapter] = useState(0);
   const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const compassY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduceMotion ? [0, 0] : [150, -170],
-  );
-  const ridgeY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduceMotion ? [0, 0] : [65, -35],
-  );
-  const fogX = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduceMotion ? ["0%", "0%"] : ["-12%", "12%"],
-  );
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -142,26 +118,49 @@ export function MountainWorld() {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.8,
-          },
-        })
-        .fromTo(
-          ".nature-atlas__map",
-          { opacity: 0.58, scale: 0.92 },
-          { opacity: 1, scale: 1, duration: 0.45, ease: "none" },
-        )
-        .to(".nature-atlas__map", {
-          opacity: 0.32,
-          scale: 1.055,
-          duration: 0.55,
-          ease: "none",
-        });
+      const reel = stage.querySelector<HTMLElement>(".memory-reel");
+      const story = stage.closest<HTMLElement>(".mountain-story");
+
+      if (reel && story) {
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: story,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.9,
+              invalidateOnRefresh: true,
+            },
+          })
+          .fromTo(
+            reel,
+            { x: 0, rotation: -7 },
+            {
+              x: () =>
+                -Math.max(
+                  reel.scrollWidth - window.innerWidth * 0.72,
+                  window.innerWidth,
+                ),
+              rotation: -2,
+              ease: "none",
+            },
+          )
+          .fromTo(
+            ".memory-frame__visual",
+            { scale: 1.08 },
+            {
+              scale: 0.98,
+              stagger: 0.08,
+              ease: "none",
+            },
+            0,
+          )
+          .to(
+            ".travel-memory__lens",
+            { rotation: 34, scale: 1.08, ease: "none" },
+            0,
+          );
+      }
 
       gsap.fromTo(
         ".travel-manifesto__word",
@@ -214,23 +213,18 @@ export function MountainWorld() {
       data-world="travel"
     >
       <div className="mountain-story">
-        <div ref={stageRef} className="mountain-stage" aria-hidden="true">
-          <div className="mountain-sky" />
-          <WorldDoodles variant="travel" />
-          <motion.div className="travel-compass" style={{ y: compassY }}>
-            <span>N</span>
+        <div ref={stageRef} className="travel-memory-stage" aria-hidden="true">
+          <div className="travel-memory__backdrop" />
+          <div className="travel-memory__lens">
             <i />
-            <strong>WANDER</strong>
-          </motion.div>
-          <div className="travel-atlas__legend">
-            <span>MONSOON FIELD MAP</span>
-            <strong>RAIN → TRAIL → TIDE</strong>
+            <i />
           </div>
-          <motion.div className="nature-atlas" style={{ y: ridgeY }}>
-            <NatureAtlas />
-          </motion.div>
-          <motion.div className="mountain-fog" style={{ x: fogX }} />
-          <div className="mountain-grain" />
+          <div className="travel-memory__phrase">
+            <span>I remember places</span>
+            <strong>by how they felt.</strong>
+          </div>
+          <TravelMemoryReel />
+          <div className="travel-memory-grain" />
         </div>
 
         <div className="mountain-content section-shell">
