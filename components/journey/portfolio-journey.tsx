@@ -27,6 +27,10 @@ export function PortfolioJourney() {
     const sections = document.querySelectorAll<HTMLElement>("[data-world]");
     const observer = new IntersectionObserver(
       (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-world-visible", entry.isIntersecting);
+        });
+
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -44,7 +48,10 @@ export function PortfolioJourney() {
     );
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      sections.forEach((section) => section.classList.remove("is-world-visible"));
+    };
   }, []);
 
   return (

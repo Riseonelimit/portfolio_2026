@@ -25,7 +25,7 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
   overflow-x: clip;
   background: #05070a;
   color: #f4f6f2;
@@ -90,6 +90,12 @@ button {
   position: relative;
   isolation: isolate;
   overflow: clip;
+}
+
+.world:not(.is-world-visible) *,
+.world:not(.is-world-visible) *::before,
+.world:not(.is-world-visible) *::after {
+  animation-play-state: paused !important;
 }
 
 .eyebrow,
@@ -2120,136 +2126,223 @@ button {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, #87aebe 0%, #b8d3dc 53%, #efd1a4 100%);
+    radial-gradient(circle at 76% 18%, rgba(255, 224, 172, 0.68), transparent 20rem),
+    radial-gradient(circle at 18% 24%, rgba(82, 133, 132, 0.32), transparent 26rem),
+    linear-gradient(158deg, #6d979d 0%, #a8c2bc 42%, #e9c99e 100%);
 }
 
-.mountain-sun {
-  position: absolute;
-  top: 25%;
-  right: 15%;
-  width: clamp(6rem, 12vw, 11rem);
-  height: clamp(6rem, 12vw, 11rem);
-  border-radius: 50%;
-  background: #ffd49a;
-  box-shadow:
-    0 0 4rem rgba(255, 210, 154, 0.55),
-    0 0 10rem rgba(255, 166, 116, 0.25);
-  will-change: transform;
-}
-
-.mountain-ridges {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-
-.ridge-lines {
-  width: 100%;
-  height: 100%;
-}
-
-.ridge-lines__far {
-  fill: #587c73;
-}
-
-.ridge-lines__mid {
-  fill: #285c50;
-}
-
-.ridge-lines__near {
-  fill: #103d35;
-}
-
-.ridge-lines__snow {
-  fill: rgba(231, 236, 224, 0.55);
-}
-
-.mountain-cloud {
-  position: absolute;
-  width: 20rem;
-  height: 4.2rem;
-  border-radius: 50%;
-  background: rgba(241, 239, 221, 0.5);
-  filter: blur(1.2rem);
-  opacity: 0.65;
-  animation: cloud-drift 32s linear infinite alternate;
-}
-
-.mountain-cloud::before,
-.mountain-cloud::after {
+.mountain-sky::after {
   content: "";
   position: absolute;
-  border-radius: 50%;
-  background: inherit;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(16, 61, 53, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 61, 53, 0.09) 1px, transparent 1px);
+  background-size: clamp(3.5rem, 8vw, 8rem) clamp(3.5rem, 8vw, 8rem);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 72%);
 }
 
-.mountain-cloud::before {
-  top: -2rem;
-  left: 4rem;
-  width: 8rem;
-  height: 7rem;
+.nature-atlas {
+  position: absolute;
+  inset: 0;
+  transform-origin: center bottom;
+  will-change: transform;
 }
 
-.mountain-cloud::after {
-  top: -1rem;
-  right: 2.5rem;
-  width: 10rem;
-  height: 6rem;
+.nature-atlas__map {
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
 }
 
-.mountain-cloud--one {
-  top: 18%;
-  left: -5rem;
+.nature-atlas__land--far {
+  fill: #70958a;
 }
 
-.mountain-cloud--two {
-  top: 36%;
-  right: -4rem;
-  scale: 0.72;
-  animation-duration: 42s;
-  animation-direction: alternate-reverse;
+.nature-atlas__land--middle {
+  fill: #3f7568;
 }
 
-@keyframes cloud-drift {
+.nature-atlas__land--near {
+  fill: #174e42;
+}
+
+.nature-atlas__water {
+  fill: rgba(117, 174, 178, 0.9);
+  stroke: rgba(232, 226, 196, 0.66);
+  stroke-width: 3;
+}
+
+.nature-atlas__contours {
+  fill: none;
+  stroke: rgba(238, 229, 199, 0.44);
+  stroke-width: 2;
+}
+
+.nature-atlas__route {
+  fill: none;
+  stroke: #f6ddad;
+  stroke-width: 4;
+  stroke-dasharray: 0.018 0.025;
+  stroke-linecap: round;
+  animation: travel-route-drift 8s linear infinite;
+}
+
+.nature-atlas__marker circle:first-child {
+  fill: #f6ddad;
+}
+
+.nature-atlas__marker circle:nth-child(2) {
+  fill: none;
+  stroke: rgba(246, 221, 173, 0.82);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: travel-marker-pulse 3.8s ease-out infinite;
+}
+
+.nature-atlas__marker--trail circle:nth-child(2) {
+  animation-delay: -1.25s;
+}
+
+.nature-atlas__marker--tide circle:nth-child(2) {
+  animation-delay: -2.5s;
+}
+
+.nature-atlas__marker text {
+  fill: #f5e5c7;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.nature-atlas__rain {
+  fill: none;
+  stroke: rgba(226, 239, 229, 0.72);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.nature-atlas__flowers {
+  fill: none;
+  stroke: rgba(246, 221, 173, 0.85);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.nature-atlas__flowers circle {
+  fill: rgba(246, 221, 173, 0.28);
+}
+
+@keyframes travel-route-drift {
   to {
-    translate: 7rem 0;
+    stroke-dashoffset: -0.3;
   }
 }
 
-.mountain-birds {
-  position: absolute;
-  top: 28%;
-  left: 62%;
-  width: 9rem;
-  height: 4rem;
-  animation: birds-cross 19s linear infinite;
+@keyframes travel-marker-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
 }
 
-.mountain-birds i {
+.travel-compass {
   position: absolute;
-  width: 1rem;
-  height: 0.55rem;
-  border-top: 1.5px solid #234c46;
+  z-index: 3;
+  top: 18%;
+  right: 10%;
+  display: grid;
+  width: clamp(8rem, 13vw, 12rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(16, 61, 53, 0.54);
   border-radius: 50%;
-  rotate: 15deg;
+  background: rgba(235, 216, 177, 0.22);
+  color: #164c43;
+  will-change: transform;
 }
 
-.mountain-birds i:nth-child(2) {
-  top: 1.5rem;
-  left: 3rem;
-  scale: 0.75;
+.travel-compass::before,
+.travel-compass::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  opacity: 0.35;
 }
 
-.mountain-birds i:nth-child(3) {
-  top: 0.6rem;
-  left: 6rem;
-  scale: 0.55;
+.travel-compass::before {
+  width: 1px;
+  height: 118%;
 }
 
-@keyframes birds-cross {
-  50% {
-    translate: 3rem -1.5rem;
+.travel-compass::after {
+  width: 118%;
+  height: 1px;
+}
+
+.travel-compass > span {
+  position: absolute;
+  top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.travel-compass > i {
+  width: 0;
+  height: 0;
+  border-right: 0.55rem solid transparent;
+  border-bottom: 3.8rem solid #f3d29d;
+  border-left: 0.55rem solid transparent;
+  filter: drop-shadow(0 0.7rem 1rem rgba(16, 61, 53, 0.18));
+  transform: rotate(28deg);
+  animation: compass-wander 7s ease-in-out infinite alternate;
+}
+
+.travel-compass > strong {
+  position: absolute;
+  bottom: -1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+}
+
+@keyframes compass-wander {
+  to {
+    transform: rotate(52deg);
   }
+}
+
+.travel-atlas__legend {
+  position: absolute;
+  z-index: 3;
+  right: 8%;
+  bottom: 9%;
+  display: grid;
+  gap: 0.45rem;
+  border-left: 1px solid rgba(239, 224, 191, 0.58);
+  color: #f1e2c5;
+  padding-left: 1rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.travel-atlas__legend span {
+  font-size: 0.5rem;
+  opacity: 0.68;
+}
+
+.travel-atlas__legend strong {
+  font-size: clamp(0.62rem, 1vw, 0.78rem);
 }
 
 .mountain-fog {
@@ -2570,8 +2663,12 @@ button {
 .petal-field {
   position: absolute;
   z-index: 9;
-  inset: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 110svh;
   overflow: hidden;
+  contain: strict;
   pointer-events: none;
 }
 
@@ -2583,29 +2680,110 @@ button {
   height: 0.52rem;
   border-radius: 80% 20% 80% 20%;
   background: #ffc6dc;
-  box-shadow: 0 0 0.8rem rgba(255, 146, 196, 0.75);
-  opacity: 0.72;
+  opacity: 0.58;
   animation: petal-fall var(--petal-duration) linear var(--petal-delay) infinite;
+  will-change: transform;
+}
+
+.world--anime:not(.is-anime-intro-visible) .petal {
+  animation-play-state: paused !important;
 }
 
 @keyframes petal-fall {
+  from {
+    transform: translate3d(0, -2rem, 0) rotate(0deg);
+  }
   50% {
-    rotate: 300deg;
+    transform: translate3d(1.4rem, 53vh, 0) rotate(300deg);
   }
   to {
-    translate: var(--petal-drift) 105vh;
-    rotate: 650deg;
+    transform: translate3d(var(--petal-drift), 110vh, 0) rotate(650deg);
   }
 }
 
 .anime-intro {
   display: block;
   padding-top: clamp(9rem, 14vw, 15rem);
-  padding-bottom: clamp(6rem, 10vw, 10rem);
+  padding-bottom: clamp(7rem, 11vw, 11rem);
 }
 
 .anime-intro .world-heading {
   max-width: 75rem;
+}
+
+.anime-title {
+  display: grid;
+}
+
+.anime-title__jp {
+  margin-bottom: 0.65rem;
+  color: #ff8abb;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Geist", sans-serif;
+  font-size: 0.19em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.anime-quote-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.55fr);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: end;
+  max-width: 75rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(1.4rem, 2vw, 2rem);
+}
+
+.anime-quote-band__rule {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #ff5ca8, rgba(117, 232, 255, 0.55), transparent);
+  transform-origin: left center;
+}
+
+.anime-quote-band__jp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.04em;
+  margin: 0;
+  color: #ffd6e8;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Geist", sans-serif;
+  font-size: clamp(1.35rem, 2.6vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  line-height: 1.5;
+}
+
+.anime-quote-band__jp-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.anime-quote-band__translation {
+  display: grid;
+  gap: 0.9rem;
+  border-left: 1px solid rgba(255, 92, 168, 0.48);
+  padding-left: 1rem;
+}
+
+.anime-quote-band__translation blockquote {
+  margin: 0;
+  color: rgba(255, 244, 250, 0.76);
+  font-size: clamp(0.88rem, 1.2vw, 1rem);
+  line-height: 1.55;
+}
+
+.anime-quote-band__translation span {
+  color: #ff82b8;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
 }
 
 .anime-stamp {
@@ -2633,6 +2811,7 @@ button {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: minmax(25rem, 1.15fr) minmax(18rem, 0.7fr);
+  grid-auto-flow: dense;
   gap: clamp(0.65rem, 1.2vw, 1rem);
   padding-bottom: clamp(8rem, 15vw, 15rem);
 }
@@ -3055,6 +3234,8 @@ button {
 }
 
 .anime-index {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 65rem;
   padding-top: clamp(4rem, 8vw, 8rem);
   padding-bottom: clamp(10rem, 16vw, 17rem);
 }
@@ -4172,6 +4353,72 @@ button {
     grid-column: 8 / 13;
     grid-row: 2;
   }
+
+  .music-intro {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 2.75rem;
+  }
+
+  .music-intro .world-heading {
+    max-width: 58rem;
+  }
+
+  .music-vibe-note {
+    width: min(100%, 36rem);
+    min-height: 18rem;
+    justify-self: end;
+  }
+
+  .favorite-player {
+    grid-template-columns: 1fr;
+  }
+
+  .favorite-player__stage {
+    min-height: 34rem;
+  }
+
+  .petal:nth-child(n + 7) {
+    display: none;
+  }
+
+  .world--anime .theme-doodle__slash,
+  .world--anime .theme-doodle__impact {
+    animation: none;
+  }
+
+  .world--anime .theme-doodle__impact {
+    opacity: 0.28;
+  }
+}
+
+@media (max-width: 920px) {
+  .manga-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+
+  .manga-panel--city,
+  .manga-panel--title,
+  .manga-panel--quote {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .manga-panel--city {
+    min-height: 40rem;
+  }
+
+  .field-notes__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field-photo:nth-child(3) {
+    grid-column: 1 / -1;
+    width: min(100%, 34rem);
+    justify-self: center;
+  }
 }
 
 @media (max-width: 760px) {
@@ -4479,7 +4726,36 @@ button {
   }
 
   .mountain-intro .world-heading h2 {
-    font-size: clamp(3.3rem, 16vw, 5.8rem);
+    font-size: clamp(2.8rem, 12.5vw, 4.8rem);
+  }
+
+  .anime-intro .world-heading h2 {
+    font-size: clamp(2.3rem, 10.2vw, 4.2rem);
+  }
+
+  .music-intro .world-heading h2 {
+    font-size: clamp(2.3rem, 11.5vw, 4.6rem);
+  }
+
+  .elsewhere-intro .world-heading h2 {
+    font-size: clamp(2.4rem, 10.7vw, 4.4rem);
+  }
+
+  .travel-compass {
+    top: 31%;
+    right: -1rem;
+    width: 7.6rem;
+    opacity: 0.8;
+  }
+
+  .travel-atlas__legend {
+    right: auto;
+    bottom: 13%;
+    left: var(--page-gutter);
+  }
+
+  .nature-atlas__marker text {
+    font-size: 21px;
   }
 
   .trail-note--1 {
@@ -4519,6 +4795,16 @@ button {
   .music-intro,
   .elsewhere-intro {
     align-items: start;
+  }
+
+  .anime-quote-band {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    margin-top: 2.5rem;
+  }
+
+  .anime-quote-band__translation {
+    max-width: 28rem;
   }
 
   .music-intro,
@@ -5016,39 +5302,12 @@ button {
   }
 }
 
-.anime-transform-title {
-  position: relative;
-  display: grid;
-  min-height: 1.7em;
-}
-
-.anime-transform-title__jp,
-.anime-transform-title__en {
-  grid-area: 1 / 1;
-  align-self: end;
-}
-
-.anime-transform-title__jp {
-  align-self: center;
-  color: #ff9ac7;
-  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  font-size: 0.48em;
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.25;
-  text-shadow: 0 0 2.5rem rgba(255, 92, 168, 0.45);
-}
-
-.anime-transform-title__en {
-  display: block;
-}
-
 .anime-impact-words {
   position: absolute;
   z-index: 0;
   inset: 0;
   overflow: hidden;
+  contain: paint;
   pointer-events: none;
 }
 
@@ -5059,10 +5318,6 @@ button {
   font-size: clamp(5rem, 10vw, 10rem);
   font-weight: 900;
   line-height: 1;
-  text-shadow:
-    0.06em 0.06em 0 rgba(255, 92, 168, 0.12),
-    -0.04em -0.04em 0 rgba(117, 232, 255, 0.08);
-  animation: anime-impact-word 5.5s ease-in-out infinite;
 }
 
 .anime-impact-words span:nth-child(1) {
@@ -5075,7 +5330,6 @@ button {
   top: 34%;
   right: -2%;
   rotate: 13deg;
-  animation-delay: -1.4s;
 }
 
 .anime-impact-words span:nth-child(3) {
@@ -5083,25 +5337,6 @@ button {
   bottom: 3%;
   color: rgba(255, 92, 168, 0.13);
   rotate: -6deg;
-  animation-delay: -2.8s;
-}
-
-.anime-impact-words span:nth-child(4) {
-  bottom: 8%;
-  left: 2%;
-  animation-delay: -4.2s;
-}
-
-@keyframes anime-impact-word {
-  0%,
-  100% {
-    opacity: 0.28;
-    transform: scale(0.92);
-  }
-  48% {
-    opacity: 1;
-    transform: scale(1.04);
-  }
 }
 
 .anime-wall-meaning {
@@ -5115,9 +5350,8 @@ button {
   align-items: center;
   gap: 1.2rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(8, 6, 17, 0.82);
+  background: rgba(8, 6, 17, 0.94);
   padding: 0.9rem 1rem;
-  backdrop-filter: blur(0.9rem);
 }
 
 .anime-wall-meaning span {
@@ -5462,12 +5696,8 @@ button {
     opacity: 0.09;
   }
 
-  .anime-transform-title {
-    min-height: 2.45em;
-  }
-
-  .anime-transform-title__jp {
-    font-size: 0.38em;
+  .anime-title__jp {
+    font-size: 0.22em;
   }
 
   .anime-wall-meaning {
@@ -5492,6 +5722,24 @@ button {
   }
 }
 
+@media (max-width: 1500px) {
+  .music-intro {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 2.75rem;
+  }
+
+  .music-intro .world-heading {
+    max-width: 58rem;
+  }
+
+  .music-vibe-note {
+    width: min(100%, 36rem);
+    min-height: 18rem;
+    justify-self: end;
+  }
+}
+
 @media (min-width: 1100px) {
   .world--mountains .field-notes,
   .world--anime .anime-intro,
@@ -5506,6 +5754,25 @@ button {
 }
 
 @media (max-width: 480px) {
+  .anime-quote-band__jp {
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .anime-quote-band__translation {
+    padding-left: 0.8rem;
+  }
+
+  .travel-compass {
+    top: 58%;
+    right: -1.8rem;
+    width: 6.5rem;
+  }
+
+  .travel-atlas__legend {
+    bottom: 11%;
+  }
+
   .music-vibe-note {
     min-height: 18rem;
   }

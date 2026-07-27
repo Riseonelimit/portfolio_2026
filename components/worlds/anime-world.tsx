@@ -1,8 +1,10 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { ArrowUpRight, BookOpen, Quote } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { animeSeries } from "@/data/content";
 import { Reveal } from "@/components/motion/reveal";
 import { WorldHeading } from "@/components/journey/world-heading";
@@ -15,12 +17,15 @@ type PetalStyle = CSSProperties & {
   "--petal-duration": string;
 };
 
-const petals = Array.from({ length: 18 }, (_, index) => ({
+const petals = Array.from({ length: 8 }, (_, index) => ({
   left: `${(index * 17 + 9) % 100}%`,
   delay: `${(index % 7) * -1.35}s`,
   drift: `${((index % 5) - 2) * 54}px`,
   duration: `${8 + (index % 6) * 0.85}s`,
 }));
+
+const aotQuote =
+  "何も捨てることができない人には、何も変えることはできないだろう。";
 
 function AnimePosterWall() {
   return (
@@ -29,7 +34,6 @@ function AnimePosterWall() {
         <span>ドン!!</span>
         <span>ズバッ</span>
         <span>K.O.</span>
-        <span>必殺</span>
       </div>
       <article className="anime-poster anime-poster--one-piece">
         <span>01 / ADVENTURE</span>
@@ -61,45 +65,138 @@ function AnimePosterWall() {
   );
 }
 
-function AnimeTransformTitle() {
+function AnimeQuoteBand() {
+  const quoteRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
+  useLayoutEffect(() => {
+    const quote = quoteRef.current;
+
+    if (reduceMotion || !quote) {
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        ".anime-quote-band__jp-char",
+        { opacity: 0.24, yPercent: 35 },
+        {
+          opacity: 1,
+          yPercent: 0,
+          ease: "none",
+          stagger: 0.025,
+          scrollTrigger: {
+            trigger: quote,
+            start: "top 90%",
+            end: "top 54%",
+            scrub: 0.65,
+          },
+        },
+      );
+
+      gsap.fromTo(
+        ".anime-quote-band__rule",
+        { scaleX: 0.08 },
+        {
+          scaleX: 1,
+          transformOrigin: "left center",
+          ease: "none",
+          scrollTrigger: {
+            trigger: quote,
+            start: "top 92%",
+            end: "top 58%",
+            scrub: 0.65,
+          },
+        },
+      );
+    }, quoteRef);
+
+    return () => context.revert();
+  }, [reduceMotion]);
+
   return (
-    <span className="anime-transform-title">
-      {!reduceMotion ? (
-        <motion.span
-          className="anime-transform-title__jp"
-          aria-hidden="true"
-          initial={{ opacity: 0, filter: "blur(12px)", y: 18 }}
-          whileInView={{
-            opacity: [0, 1, 1, 0],
-            filter: ["blur(12px)", "blur(0px)", "blur(0px)", "blur(10px)"],
-            y: [18, 0, 0, -14],
-          }}
-          viewport={{ once: true, amount: 0.7 }}
-          transition={{ duration: 1.55, times: [0, 0.2, 0.62, 1] }}
-        >
-          迷い込む価値のある物語。
-        </motion.span>
-      ) : null}
-      <motion.span
-        className="anime-transform-title__en"
-        initial={reduceMotion ? undefined : { opacity: 0, filter: "blur(14px)", y: 24 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, filter: "blur(0px)", y: 0 }}
-        viewport={{ once: true, amount: 0.65 }}
-        transition={{ duration: 0.8, delay: 1.18, ease: [0.22, 1, 0.36, 1] }}
+    <aside ref={quoteRef} className="anime-quote-band">
+      <div className="anime-quote-band__rule" aria-hidden="true" />
+      <p className="anime-quote-band__jp" aria-label={aotQuote}>
+        {Array.from(aotQuote).map((character, index) => (
+          <span
+            className="anime-quote-band__jp-char"
+            aria-hidden="true"
+            key={`${character}-${index}`}
+          >
+            {character}
+          </span>
+        ))}
+      </p>
+      <div className="anime-quote-band__translation">
+        <blockquote>
+          “People who cannot throw something away can never hope to change
+          anything.”
+        </blockquote>
+        <span>ATTACK ON TITAN / ARMIN ARLERT</span>
+      </div>
+    </aside>
+  );
+}
+
+function AnimeTitle() {
+  return (
+    <span className="anime-title">
+      <span
+        className="anime-title__jp"
+        lang="ja"
+        aria-label="Stories worth getting lost in"
       >
+        物語の中へ
+      </span>
+      <span>
         Stories worth
         <br />
         getting lost in.
-      </motion.span>
+      </span>
     </span>
   );
 }
 
 export function AnimeWorld() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const intro = introRef.current;
+
+    if (!section || !intro) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        section.classList.toggle(
+          "is-anime-intro-visible",
+          entry.isIntersecting,
+        );
+      },
+      { rootMargin: "12% 0px", threshold: 0 },
+    );
+
+    observer.observe(intro);
+
+    return () => {
+      observer.disconnect();
+      section.classList.remove("is-anime-intro-visible");
+    };
+  }, []);
+
   return (
-    <section id="anime" className="world world--anime" data-world="anime">
+    <section
+      id="anime"
+      ref={sectionRef}
+      className="world world--anime"
+      data-world="anime"
+    >
       <div className="anime-halftone" aria-hidden="true" />
       <WorldDoodles variant="anime" />
       <div className="petal-field" aria-hidden="true">
@@ -119,13 +216,14 @@ export function AnimeWorld() {
         ))}
       </div>
 
-      <div className="anime-intro section-shell">
+      <div ref={introRef} className="anime-intro section-shell">
         <WorldHeading
           number="03"
           eyebrow="Anime"
-          title={<AnimeTransformTitle />}
+          title={<AnimeTitle />}
           summary="Big worlds, unforgettable characters, and stories that stay with you."
         />
+        <AnimeQuoteBand />
       </div>
 
       <div className="manga-layout section-shell">
