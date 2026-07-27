@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   motion,
   useReducedMotion,
@@ -14,6 +14,33 @@ import { travelMoments } from "@/data/content";
 import { Reveal } from "@/components/motion/reveal";
 import { WorldHeading } from "@/components/journey/world-heading";
 import { WorldDoodles } from "@/components/worlds/world-doodles";
+
+const travelManifesto =
+  "I travel to feel a place.";
+
+const travelChapters = [
+  {
+    id: "rain",
+    short: "Rain",
+    title: "I wait for the rain.",
+    text: "I like quiet roads, wet leaves, cool air, and that familiar smell of earth when the rain finally arrives.",
+    icon: CloudRain,
+  },
+  {
+    id: "trail",
+    short: "Trail",
+    title: "I take the longer way.",
+    text: "I enjoy hiking without rushing the view. The climb, the flowers, and the pauses along the trail are the journey for me.",
+    icon: Footprints,
+  },
+  {
+    id: "coast",
+    short: "Coast",
+    title: "I stay for the warmth.",
+    text: "I want time by the water, local food, warm light, and conversations with the people who make a place feel alive.",
+    icon: Waves,
+  },
+] as const;
 
 function NatureAtlas() {
   return (
@@ -82,6 +109,7 @@ function NatureAtlas() {
 export function MountainWorld() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [activeChapter, setActiveChapter] = useState(0);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -134,7 +162,46 @@ export function MountainWorld() {
           duration: 0.55,
           ease: "none",
         });
-    }, stageRef);
+
+      gsap.fromTo(
+        ".travel-manifesto__word",
+        { opacity: 0.13, yPercent: 28 },
+        {
+          opacity: 1,
+          yPercent: 0,
+          ease: "none",
+          stagger: 0.035,
+          scrollTrigger: {
+            trigger: ".travel-manifesto",
+            start: "top 86%",
+            end: "bottom 52%",
+            scrub: 0.65,
+          },
+        },
+      );
+
+      gsap.fromTo(
+        ".travel-journal__panel",
+        {
+          opacity: 0.42,
+          yPercent: (index) => 14 + index * 8,
+          scale: (index) => 0.96 - index * 0.015,
+        },
+        {
+          opacity: 1,
+          yPercent: 0,
+          scale: 1,
+          stagger: 0.08,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".travel-journal",
+            start: "top 90%",
+            end: "top 48%",
+            scrub: 0.75,
+          },
+        },
+      );
+    }, section);
 
     return () => context.revert();
   }, [reduceMotion]);
@@ -173,29 +240,29 @@ export function MountainWorld() {
               eyebrow="Travel"
               title={
                 <>
-                  Let nature
+                  I like to travel
                   <br />
-                  set the pace.
+                  without rushing.
                 </>
               }
-              summary="Rain on the leaves, long trails, warm beaches, wild flowers, and conversations with the people who make a place feel alive."
+              summary="I like to travel slowly and stay close to nature. I enjoy rain on leaves, long hikes, warm beaches, the smell of flowers, and small conversations with locals."
             />
             <div className="mountain-intro__weather">
               <div>
                 <CloudRain size={18} />
-                <span>Rainy days</span>
+                <span>I wait for rain</span>
               </div>
               <div>
                 <Footprints size={18} />
-                <span>Hike the trail</span>
+                <span>I walk the trail</span>
               </div>
               <div>
                 <Waves size={18} />
-                <span>Warm coasts</span>
+                <span>I stay by water</span>
               </div>
               <div>
                 <Flower2 size={18} />
-                <span>Notice the flowers</span>
+                <span>I stop for flowers</span>
               </div>
             </div>
           </div>
@@ -222,57 +289,70 @@ export function MountainWorld() {
       <div className="field-notes section-shell">
         <WorldDoodles variant="travel" />
         <Reveal className="field-notes__header">
-          <span>HOW I LIKE TO TRAVEL</span>
+          <span>MY WAY OF TRAVELLING</span>
+          <h3 className="travel-manifesto" aria-label={travelManifesto}>
+            {travelManifesto.split(" ").map((word, index) => (
+              <span
+                className="travel-manifesto__word"
+                aria-hidden="true"
+                key={`${word}-${index}`}
+              >
+                {word}
+              </span>
+            ))}
+          </h3>
           <p>
-            Close to nature and never rushing through a checklist. I want the
-            rain, the climb, the warmth of the shore, the scent of flowers,
-            and enough time to meet the locals.
+            I do not want to rush through a checklist. I want enough time to
+            get caught in the rain, take the longer trail, sit by the sea until
+            the light changes, smell the flowers, and meet the people who make
+            a place feel alive.
           </p>
         </Reveal>
-        <div className="field-notes__grid">
-          <Reveal className="field-photo field-photo--sunrise">
-            <div className="field-photo__scene" aria-hidden="true">
-              <span className="field-photo__sun" />
-              <span className="field-photo__land field-photo__land--back" />
-              <span className="field-photo__land field-photo__land--front" />
-            </div>
-            <div>
-              <span>PHOTO / 01</span>
-              <strong>Rain in the hills</strong>
-            </div>
-          </Reveal>
-          <Reveal className="field-photo field-photo--trail" delay={0.08}>
-            <div className="field-photo__scene" aria-hidden="true">
-              <span className="field-photo__path" />
-              <span className="field-photo__tree field-photo__tree--one" />
-              <span className="field-photo__tree field-photo__tree--two" />
-              <span className="field-photo__tree field-photo__tree--three" />
-            </div>
-            <div>
-              <span>PHOTO / 02</span>
-              <strong>The longer trail</strong>
-            </div>
-          </Reveal>
-          <Reveal className="field-photo field-photo--river" delay={0.16}>
-            <div className="field-photo__scene" aria-hidden="true">
-              <span className="field-photo__riverline" />
-              <span className="field-photo__riverline" />
-              <span className="field-photo__riverline" />
-            </div>
-            <div>
-              <span>PHOTO / 03</span>
-              <strong>Warmth by the water</strong>
-            </div>
-          </Reveal>
+        <div
+          className={`travel-journal travel-journal--active-${activeChapter + 1}`}
+        >
+          {travelChapters.map((chapter, index) => {
+            const Icon = chapter.icon;
+            const isActive = activeChapter === index;
+
+            return (
+              <button
+                type="button"
+                className={`travel-journal__panel travel-journal__panel--${chapter.id}${isActive ? " is-active" : ""}`}
+                aria-pressed={isActive}
+                key={chapter.id}
+                onClick={() => setActiveChapter(index)}
+                onFocus={() => setActiveChapter(index)}
+                onMouseEnter={() => setActiveChapter(index)}
+              >
+                <span className="travel-journal__tab">
+                  <Icon size={18} />
+                  {chapter.short}
+                </span>
+                <span className="travel-journal__copy">
+                  <strong>{chapter.title}</strong>
+                  <span>{chapter.text}</span>
+                </span>
+                <span
+                  className={`travel-journal__scene travel-journal__scene--${chapter.id}`}
+                  aria-hidden="true"
+                >
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </button>
+            );
+          })}
         </div>
         <div className="field-notes__footer">
           <div>
             <Map size={18} />
-            <span>Routes over checklists</span>
+            <span>I choose routes over checklists</span>
           </div>
           <div>
             <Camera size={18} />
-            <span>Moments over landmarks</span>
+            <span>I collect moments, not landmarks</span>
           </div>
         </div>
       </div>

@@ -175,18 +175,18 @@ export const education = [
 export const travelMoments = [
   {
     number: "01",
-    title: "Stay for the rain",
-    text: "I like the world when rain slows it down: wet leaves, quiet roads, cool air, and the smell of earth returning.",
+    title: "I wait for the rain",
+    text: "I like how rain slows everything down: wet leaves, quiet roads, cool air, and the smell of earth returning.",
   },
   {
     number: "02",
-    title: "Follow the trail",
-    text: "Hiking makes a place feel earned. I would rather take the longer path, notice the flowers, and let the view arrive slowly.",
+    title: "I take the long way",
+    text: "I enjoy hiking without rushing the view. I would rather take the longer trail, notice the flowers, and let the place arrive slowly.",
   },
   {
     number: "03",
-    title: "Meet the place",
-    text: "Warm beaches, local food, small conversations, and time with the people who call a place home matter more than a checklist.",
+    title: "I stay long enough",
+    text: "I like warm beaches, local food, small conversations, and having enough time to understand how a place actually feels.",
   },
 ] as const;
 
