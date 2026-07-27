@@ -1,69 +1,52 @@
 "use client";
 
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
-import { ArrowUpRight, BookOpen, Quote } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { ArrowUpRight, Quote } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { animeSeries } from "@/data/content";
 import { Reveal } from "@/components/motion/reveal";
 import { WorldHeading } from "@/components/journey/world-heading";
-import { WorldDoodles } from "@/components/worlds/world-doodles";
-
-type PetalStyle = CSSProperties & {
-  "--petal-left": string;
-  "--petal-delay": string;
-  "--petal-drift": string;
-  "--petal-duration": string;
-};
-
-const petals = Array.from({ length: 8 }, (_, index) => ({
-  left: `${(index * 17 + 9) % 100}%`,
-  delay: `${(index % 7) * -1.35}s`,
-  drift: `${((index % 5) - 2) * 54}px`,
-  duration: `${8 + (index % 6) * 0.85}s`,
-}));
 
 const aotQuote =
   "何も捨てることができない人には、何も変えることはできないだろう。";
 
-function AnimePosterWall() {
-  return (
-    <div className="anime-posters">
-      <div className="anime-impact-words" aria-hidden="true">
-        <span>ドン!!</span>
-        <span>ズバッ</span>
-        <span>K.O.</span>
-      </div>
-      <article className="anime-poster anime-poster--one-piece">
-        <span>01 / ADVENTURE</span>
-        <strong>
-          ONE
-          <br />
-          PIECE
-        </strong>
-        <p>Freedom. Crew. The open sea.</p>
-        <i aria-hidden="true" />
-      </article>
-      <article className="anime-poster anime-poster--aot">
-        <span>02 / DARK FANTASY</span>
-        <strong>
-          ATTACK
-          <br />
-          ON TITAN
-        </strong>
-        <p>Choice. Consequence. What lies beyond.</p>
-        <i aria-hidden="true" />
-      </article>
-      <article className="anime-poster anime-poster--bleach">
-        <span>03 / SUPERNATURAL</span>
-        <strong>BLEACH</strong>
-        <p>Style. Spirit. Resolve.</p>
-        <i aria-hidden="true" />
-      </article>
-    </div>
-  );
-}
+const animeDetails = [
+  {
+    id: "one-piece",
+    japanese: "ワンピース",
+    impact: "自由",
+    keyword: "Freedom",
+    note: "The one I return to when I want the world to feel bigger.",
+  },
+  {
+    id: "attack-on-titan",
+    japanese: "進撃の巨人",
+    impact: "進撃",
+    keyword: "Choice",
+    note: "It makes every decision feel heavy and every consequence matter.",
+  },
+  {
+    id: "bleach",
+    japanese: "ブリーチ",
+    impact: "斬月",
+    keyword: "Resolve",
+    note: "Style, restraint, and the confidence to stand your ground.",
+  },
+  {
+    id: "naruto",
+    japanese: "ナルト",
+    impact: "忍道",
+    keyword: "Growth",
+    note: "A reminder that persistence can become its own kind of strength.",
+  },
+] as const;
+
+const animeWorlds = animeSeries.map((series, index) => ({
+  ...series,
+  ...animeDetails[index],
+}));
 
 function AnimeQuoteBand() {
   const quoteRef = useRef<HTMLElement>(null);
@@ -80,17 +63,16 @@ function AnimeQuoteBand() {
 
     const context = gsap.context(() => {
       gsap.fromTo(
-        ".anime-quote-band__jp-char",
-        { opacity: 0.24, yPercent: 35 },
+        ".anime-quote-band__jp",
+        { opacity: 0.18, yPercent: 22 },
         {
           opacity: 1,
           yPercent: 0,
           ease: "none",
-          stagger: 0.025,
           scrollTrigger: {
             trigger: quote,
-            start: "top 90%",
-            end: "top 54%",
+            start: "top 88%",
+            end: "top 56%",
             scrub: 0.65,
           },
         },
@@ -105,7 +87,7 @@ function AnimeQuoteBand() {
           ease: "none",
           scrollTrigger: {
             trigger: quote,
-            start: "top 92%",
+            start: "top 90%",
             end: "top 58%",
             scrub: 0.65,
           },
@@ -119,16 +101,8 @@ function AnimeQuoteBand() {
   return (
     <aside ref={quoteRef} className="anime-quote-band">
       <div className="anime-quote-band__rule" aria-hidden="true" />
-      <p className="anime-quote-band__jp" aria-label={aotQuote}>
-        {Array.from(aotQuote).map((character, index) => (
-          <span
-            className="anime-quote-band__jp-char"
-            aria-hidden="true"
-            key={`${character}-${index}`}
-          >
-            {character}
-          </span>
-        ))}
+      <p className="anime-quote-band__jp" lang="ja">
+        {aotQuote}
       </p>
       <div className="anime-quote-band__translation">
         <blockquote>
@@ -144,11 +118,7 @@ function AnimeQuoteBand() {
 function AnimeTitle() {
   return (
     <span className="anime-title">
-      <span
-        className="anime-title__jp"
-        lang="ja"
-        aria-label="Stories worth getting lost in"
-      >
+      <span className="anime-title__jp" lang="ja">
         物語の中へ
       </span>
       <span>
@@ -161,122 +131,126 @@ function AnimeTitle() {
 }
 
 export function AnimeWorld() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const introRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    const intro = introRef.current;
-
-    if (!section || !intro) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        section.classList.toggle(
-          "is-anime-intro-visible",
-          entry.isIntersecting,
-        );
-      },
-      { rootMargin: "12% 0px", threshold: 0 },
-    );
-
-    observer.observe(intro);
-
-    return () => {
-      observer.disconnect();
-      section.classList.remove("is-anime-intro-visible");
-    };
-  }, []);
+  const [activeSeries, setActiveSeries] = useState(0);
+  const selected = animeWorlds[activeSeries];
 
   return (
     <section
       id="anime"
-      ref={sectionRef}
       className="world world--anime"
       data-world="anime"
     >
       <div className="anime-halftone" aria-hidden="true" />
-      <WorldDoodles variant="anime" />
-      <div className="petal-field" aria-hidden="true">
-        {petals.map((petal, index) => (
-          <i
-            className="petal"
-            key={index}
-            style={
-              {
-                "--petal-left": petal.left,
-                "--petal-delay": petal.delay,
-                "--petal-drift": petal.drift,
-                "--petal-duration": petal.duration,
-              } as PetalStyle
-            }
-          />
-        ))}
-      </div>
+      <div className="anime-ink anime-ink--one" aria-hidden="true" />
+      <div className="anime-ink anime-ink--two" aria-hidden="true" />
 
-      <div ref={introRef} className="anime-intro section-shell">
+      <div className="anime-intro section-shell">
         <WorldHeading
           number="03"
           eyebrow="Anime"
           title={<AnimeTitle />}
-          summary="Big worlds, unforgettable characters, and stories that stay with you."
+          summary="Big worlds, unforgettable characters, and stories that stay with me long after the episode ends."
         />
         <AnimeQuoteBand />
       </div>
 
-      <div className="manga-layout section-shell">
-        <Reveal className="manga-panel manga-panel--city">
-          <AnimePosterWall />
-          <div className="anime-wall-meaning">
-            <span>WHY THEY STAY</span>
-            <p>Freedom to explore. Courage to choose. Resolve to keep moving.</p>
-          </div>
-        </Reveal>
-
-        <Reveal className="manga-panel manga-panel--title" delay={0.08}>
-          <span className="manga-panel__kicker">A FAVOURITE</span>
-          <h3>ONE<br />PIECE</h3>
+      <div className="anime-archive section-shell">
+        <Reveal className="anime-archive__header">
+          <span>MY ANIME ARCHIVE</span>
+          <h3>
+            Four worlds.
+            <br />
+            Four different pulls.
+          </h3>
           <p>
-            A huge world, a loyal crew, and an adventure that keeps moving.
+            I come back for the sense of freedom, the weight of a difficult
+            choice, unmistakable style, and characters who keep growing.
           </p>
-          <BookOpen size={26} />
         </Reveal>
 
-        <Reveal className="manga-panel manga-panel--quote" delay={0.12}>
-          <Quote size={22} />
-          <blockquote>
-            “As long as I live, there are infinite chances.”
-          </blockquote>
-          <span>One Piece</span>
-        </Reveal>
+        <div className="anime-archive__experience">
+          <div
+            className="anime-archive__tabs"
+            role="tablist"
+            aria-label="Choose an anime world"
+          >
+            {animeWorlds.map((series, index) => (
+              <button
+                type="button"
+                role="tab"
+                aria-controls="anime-archive-stage"
+                aria-selected={activeSeries === index}
+                className={activeSeries === index ? "is-active" : undefined}
+                key={series.id}
+                onClick={() => setActiveSeries(index)}
+                onFocus={() => setActiveSeries(index)}
+                onPointerEnter={() => setActiveSeries(index)}
+              >
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{series.title}</strong>
+                <small>{series.keyword}</small>
+              </button>
+            ))}
+          </div>
+
+          <article
+            id="anime-archive-stage"
+            role="tabpanel"
+            className={`anime-archive__stage anime-archive__stage--${selected.id}`}
+          >
+            <div className="anime-stage__art" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <span
+              className="anime-stage__impact"
+              aria-hidden="true"
+              key={selected.id}
+            >
+              {selected.impact}
+            </span>
+            <div className="anime-stage__meta">
+              <span>WORLD {String(activeSeries + 1).padStart(2, "0")} / 04</span>
+              <span>{selected.genre}</span>
+            </div>
+            <div className="anime-stage__copy">
+              <span lang="ja">{selected.japanese}</span>
+              <h3>{selected.title}</h3>
+              <p>{selected.reason}</p>
+            </div>
+            <div className="anime-stage__footer">
+              <strong>{selected.keyword}</strong>
+              <span>{selected.note}</span>
+            </div>
+          </article>
+        </div>
       </div>
+
+      <Reveal className="anime-creed section-shell">
+        <Quote size={24} />
+        <blockquote>
+          “As long as I live, there are infinite chances.”
+        </blockquote>
+        <span>ONE PIECE</span>
+      </Reveal>
 
       <div className="anime-index section-shell">
         <div className="anime-index__intro">
-          <span>ANIME I ENJOY</span>
-          <h3>Four series. Four different reasons.</h3>
+          <span>WHAT STAYS WITH ME</span>
+          <h3>More than a watchlist.</h3>
         </div>
-        <Reveal className="detail-table-wrap">
-          <table className="detail-table">
-            <thead>
-              <tr>
-                <th scope="col">Series</th>
-                <th scope="col">Genre</th>
-                <th scope="col">Why it stands out</th>
-              </tr>
-            </thead>
-            <tbody>
-              {animeSeries.map((series) => (
-                <tr key={series.title}>
-                  <td data-label="Series">{series.title}</td>
-                  <td data-label="Genre">{series.genre}</td>
-                  <td data-label="Why">{series.reason}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <Reveal>
+          <ol className="anime-reading-list">
+            {animeWorlds.map((series, index) => (
+              <li key={series.id}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{series.title}</strong>
+                <em>{series.keyword}</em>
+                <p>{series.note}</p>
+              </li>
+            ))}
+          </ol>
         </Reveal>
         <a href="#music" className="anime-next">
           Next: music
