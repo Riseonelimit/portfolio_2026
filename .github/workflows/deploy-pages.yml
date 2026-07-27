@@ -36,8 +36,8 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /portfolio_2026
-          NEXT_PUBLIC_SITE_URL: https://riseonelimit.github.io/portfolio_2026
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://portfolio.anandrise.dev
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -5,7 +5,7 @@ import "./reflection-story.css";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://riseonelimit.github.io/portfolio_2026";
+  "https://portfolio.anandrise.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

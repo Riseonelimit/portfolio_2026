@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
 const basePath = isGitHubPages
-  ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "/portfolio_2026")
+  ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "")
   : "";
 
 const nextConfig: NextConfig = {
