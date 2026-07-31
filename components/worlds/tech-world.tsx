@@ -170,7 +170,7 @@ export function TechWorld() {
             summary="From internships and production delivery to my current role in solutions engineering."
           />
           <a
-            href={`${basePath}/Anand_Sarolkar_2025.pdf`}
+            href={`${basePath}/Anand_Sarolkar_Resume_2026.pdf`}
             download
             className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
           >

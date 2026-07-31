@@ -6,8 +6,12 @@ const defaultGitHubPagesBasePath =
   repositoryName && !repositoryName.endsWith(".github.io")
     ? `/${repositoryName}`
     : "";
+const usesGitHubPagesCustomDomain =
+  process.env.GITHUB_PAGES_CUSTOM_DOMAIN === "true";
 const basePath = isGitHubPages
-  ? (process.env.NEXT_PUBLIC_BASE_PATH ?? defaultGitHubPagesBasePath)
+  ? usesGitHubPagesCustomDomain
+    ? ""
+    : (process.env.NEXT_PUBLIC_BASE_PATH ?? defaultGitHubPagesBasePath)
   : "";
 
 const nextConfig: NextConfig = {
