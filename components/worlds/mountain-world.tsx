@@ -4,7 +4,16 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Camera, CloudRain, Flower2, Footprints, Map, Waves } from "lucide-react";
+import {
+  Camera,
+  CloudRain,
+  Coffee,
+  Flower2,
+  Footprints,
+  Map,
+  Moon,
+  Waves,
+} from "lucide-react";
 import { travelMoments } from "@/data/content";
 import { Reveal } from "@/components/motion/reveal";
 import { WorldHeading } from "@/components/journey/world-heading";
@@ -15,25 +24,25 @@ const travelManifesto =
 
 const travelChapters = [
   {
-    id: "rain",
-    short: "Rain",
-    title: "I wait for the rain.",
-    text: "I like quiet roads, wet leaves, cool air, and that familiar smell of earth when the rain finally arrives.",
-    icon: CloudRain,
+    id: "detour",
+    short: "Detour",
+    title: "The road I did not plan.",
+    text: "A wrong turn, a missed bus, or a path suggested at the last minute—often the best view begins where the itinerary ends.",
+    icon: Map,
   },
   {
-    id: "trail",
-    short: "Trail",
-    title: "I take the longer way.",
-    text: "I enjoy hiking without rushing the view. The climb, the flowers, and the pauses along the trail are the journey for me.",
-    icon: Footprints,
+    id: "table",
+    short: "Shared",
+    title: "A seat at the local table.",
+    text: "I want to remember the recommendation, the unfamiliar dish, and the conversation that made a new place feel briefly familiar.",
+    icon: Coffee,
   },
   {
-    id: "coast",
-    short: "Coast",
-    title: "I stay for the warmth.",
-    text: "I want time by the water, local food, warm light, and conversations with the people who make a place feel alive.",
-    icon: Waves,
+    id: "evening",
+    short: "Afterlight",
+    title: "The evening with no agenda.",
+    text: "No landmark left to chase—just a street settling down, lights coming on, and enough time to notice where I am.",
+    icon: Moon,
   },
 ] as const;
 
@@ -341,11 +350,11 @@ export function MountainWorld() {
         <div className="field-notes__footer">
           <div>
             <Map size={18} />
-            <span>I choose routes over checklists</span>
+            <span>Every detour leaves a story</span>
           </div>
           <div>
             <Camera size={18} />
-            <span>I collect moments, not landmarks</span>
+            <span>The smallest moments stay longest</span>
           </div>
         </div>
       </div>

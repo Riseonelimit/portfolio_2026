@@ -2940,6 +2940,120 @@ button {
   top: 78%;
 }
 
+.travel-journal__scene--detour {
+  background:
+    radial-gradient(circle at 72% 24%, rgba(244, 221, 173, 0.34), transparent 8rem),
+    repeating-radial-gradient(circle at 24% 82%, transparent 0 2.4rem, rgba(231, 220, 188, 0.11) 2.45rem 2.52rem),
+    linear-gradient(145deg, #5d7e70, #183f37 72%);
+}
+
+.travel-journal__scene--detour i:nth-child(1) {
+  position: absolute;
+  top: 19%;
+  left: 16%;
+  width: 66%;
+  height: 61%;
+  border-right: 3px solid rgba(246, 229, 191, 0.72);
+  border-bottom: 3px solid rgba(246, 229, 191, 0.72);
+  border-radius: 18% 58% 42% 62%;
+  rotate: -12deg;
+}
+
+.travel-journal__scene--detour i:nth-child(2),
+.travel-journal__scene--detour i:nth-child(3) {
+  position: absolute;
+  width: 0.9rem;
+  aspect-ratio: 1;
+  border: 2px solid #f2d59f;
+  border-radius: 50% 50% 50% 0;
+  background: #214b41;
+  rotate: -45deg;
+}
+
+.travel-journal__scene--detour i:nth-child(2) {
+  top: 20%;
+  left: 18%;
+}
+
+.travel-journal__scene--detour i:nth-child(3) {
+  right: 15%;
+  bottom: 17%;
+}
+
+.travel-journal__scene--table {
+  background:
+    radial-gradient(circle at 26% 23%, rgba(246, 192, 114, 0.42), transparent 8rem),
+    linear-gradient(145deg, #80543d 0%, #3e5145 52%, #173b35 100%);
+}
+
+.travel-journal__scene--table i:nth-child(1) {
+  position: absolute;
+  right: 17%;
+  bottom: -8%;
+  width: 58%;
+  aspect-ratio: 1.7;
+  border: 2px solid rgba(246, 224, 182, 0.56);
+  border-radius: 50%;
+  background: rgba(94, 57, 39, 0.54);
+  box-shadow: 0 -1.2rem 4rem rgba(246, 185, 101, 0.12);
+}
+
+.travel-journal__scene--table i:nth-child(2),
+.travel-journal__scene--table i:nth-child(3) {
+  position: absolute;
+  bottom: 23%;
+  width: 17%;
+  height: 29%;
+  border: 1px solid rgba(246, 224, 182, 0.48);
+  border-radius: 48% 48% 12% 12%;
+}
+
+.travel-journal__scene--table i:nth-child(2) {
+  left: 12%;
+  rotate: -7deg;
+}
+
+.travel-journal__scene--table i:nth-child(3) {
+  right: 8%;
+  rotate: 8deg;
+}
+
+.travel-journal__scene--evening {
+  background:
+    radial-gradient(circle at 72% 20%, #efd59e 0 2.5rem, transparent 2.6rem),
+    linear-gradient(180deg, #344b5b 0 48%, #182f34 49%);
+}
+
+.travel-journal__scene--evening i:nth-child(1) {
+  position: absolute;
+  right: 8%;
+  bottom: 0;
+  left: 9%;
+  height: 52%;
+  background:
+    linear-gradient(90deg, transparent 0 12%, rgba(245, 198, 113, 0.82) 12% 18%, transparent 18% 32%, rgba(245, 198, 113, 0.58) 32% 38%, transparent 38% 66%, rgba(245, 198, 113, 0.76) 66% 72%, transparent 72%),
+    #142b2f;
+  clip-path: polygon(0 18%, 18% 18%, 18% 0, 44% 0, 44% 26%, 66% 26%, 66% 9%, 100% 9%, 100% 100%, 0 100%);
+}
+
+.travel-journal__scene--evening i:nth-child(2),
+.travel-journal__scene--evening i:nth-child(3) {
+  position: absolute;
+  right: -8%;
+  left: -8%;
+  height: 1px;
+  background: rgba(232, 217, 184, 0.22);
+  rotate: -4deg;
+}
+
+.travel-journal__scene--evening i:nth-child(2) {
+  top: 58%;
+}
+
+.travel-journal__scene--evening i:nth-child(3) {
+  top: 69%;
+}
+
 @keyframes travel-journal-rain {
   to {
     translate: 2.2rem 4rem;
