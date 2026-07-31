@@ -11,7 +11,7 @@ import { WorldHeading } from "@/components/journey/world-heading";
 import { WorldDoodles } from "@/components/worlds/world-doodles";
 
 const travelManifesto =
-  "I travel to feel a place.";
+  "The best stories begin off the map.";
 
 const travelChapters = [
   {
@@ -283,7 +283,7 @@ export function MountainWorld() {
       <div className="field-notes section-shell">
         <WorldDoodles variant="travel" />
         <Reveal className="field-notes__header">
-          <span>MY WAY OF TRAVELLING</span>
+          <span>STORIES I WANT TO KEEP</span>
           <h3 className="travel-manifesto" aria-label={travelManifesto}>
             {travelManifesto.split(" ").map((word, index) => (
               <span
@@ -296,10 +296,9 @@ export function MountainWorld() {
             ))}
           </h3>
           <p>
-            I do not want to rush through a checklist. I want enough time to
-            get caught in the rain, take the longer trail, sit by the sea until
-            the light changes, smell the flowers, and meet the people who make
-            a place feel alive.
+            A wrong turn that reveals a quiet view. A meal recommended by
+            someone I have just met. An ordinary evening that becomes the part
+            I remember most. Those are the stories I want to bring home.
           </p>
         </Reveal>
         <div
