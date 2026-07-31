@@ -27,7 +27,7 @@ const travelChapters = [
     id: "detour",
     short: "Detour",
     title: "The road I did not plan.",
-    text: "A wrong turn, a missed bus, or a path suggested at the last minute—often the best view begins where the itinerary ends.",
+    text: "A wrong turn, a missed bus, or a path suggested at the last minute. Often, the best view begins where the itinerary ends.",
     icon: Map,
   },
   {
@@ -41,7 +41,7 @@ const travelChapters = [
     id: "evening",
     short: "Afterlight",
     title: "The evening with no agenda.",
-    text: "No landmark left to chase—just a street settling down, lights coming on, and enough time to notice where I am.",
+    text: "No landmark left to chase. Just a street settling down, lights coming on, and enough time to notice where I am.",
     icon: Moon,
   },
 ] as const;
